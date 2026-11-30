@@ -1,0 +1,14 @@
+# Allowlist: only the final prototype is published.
+/*
+!.gitignore
+!README.md
+!prototype-v2/
+
+# Not part of the final prototype
+prototype-v2/proposals/
+prototype-v2/**/*.jpg
+prototype-v2/**/*.png
+prototype-v2/*.md
+*.bak
+Thumbs.db
+.DS_Store

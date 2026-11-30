@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Properties in Athens · Larkline Estates</title>
+  <meta name="description" content="Properties for sale, under contract and sold in Athens neighborhoods, with Larkline Estates.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Properties in Athens · Larkline Estates">
+  <meta property="og:description" content="Properties for sale, under contract and sold in Athens neighborhoods, with Larkline Estates.">
+  <meta property="og:site_name" content="Larkline Estates">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/larkline-framework.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<header class="site-header bg-brand-2 boxed-l pad-tb-32 flex-row flex-align-center flex-justify-between gap-24 body-on-dark">
+  <a class="site-logo" href="index.html" aria-label="Larkline Estates, home"><img class="logo-on-dark" src="assets/logo/logo-on-dark.svg" alt="Larkline" width="196" height="38"><img class="logo-on-light" src="assets/logo/logo.svg" alt="" width="196" height="38" aria-hidden="true"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul class="nav-links list-reset">
+      <li><a class="nav-link link-on-dark" href="sell.html">Sell</a></li><li><a class="nav-link link-on-dark" href="properties.html" aria-current="page">Properties</a></li><li><a class="nav-link link-on-dark" href="neighborhoods.html">Neighborhoods</a></li><li><a class="nav-link link-on-dark" href="index.html#about">About us</a></li><li><a class="nav-link link-on-dark" href="agents.html">Agents</a></li><li><a class="nav-link link-on-dark" href="journal.html">Journal</a></li>
+    </ul>
+    <a class="btn-solid-on-dark" href="sell.html#valuation">What is my home worth?</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- 1. Page head: the same block as on every list page -->
+
+<section class="page-head bg-brand-2 boxed-l flex-column gap-24 body-on-dark" aria-labelledby="properties-title">
+  <h1 id="properties-title" class="title-display enter-1">Properties</h1>
+  <span class="draw-line" aria-hidden="true"></span>
+</section>
+
+<section class="bg-light-1 boxed-l pad-tb-48 flex-column gap-32" aria-label="Filter and list of properties">
+  <!-- 2. Filters and the list: one list of every property, narrowed by neighborhood and status.
+       Without JavaScript the form reloads the page with ?area=...&status=..., which is how WordPress will run it. -->
+  <form class="filter-bar line-top line-bottom pad-tb-24 gap-24" action="properties.html" method="get" role="search" aria-label="Filter properties">
+    <div class="field">
+      <label class="field-label" for="f-area">Neighborhood</label>
+      <select class="field-input" id="f-area" name="area"><option value="">All neighborhoods</option><option value="chalandri">Chalandri</option><option value="glyfada">Glyfada</option><option value="kifisia">Kifisia</option><option value="kolonaki">Kolonaki</option><option value="koukaki">Koukaki</option><option value="mets">Mets</option><option value="pangrati">Pangrati</option><option value="plaka">Plaka</option><option value="psychiko">Psychiko</option><option value="syntagma">Syntagma</option><option value="vouliagmeni">Vouliagmeni</option></select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="f-status">Status</label>
+      <select class="field-input" id="f-status" name="status" data-default="for-sale"><option value="all">All</option><option value="for-sale" selected>For sale</option><option value="under-contract">Under contract</option><option value="sold">Sold</option><option value="under-contract,sold">Under contract or sold</option></select>
+    </div>
+    <button class="btn-outline filter-submit" type="submit">Show properties</button>
+    <div class="filter-result flex-column gap-4">
+      <p class="body-m body-on-light" id="filter-count" aria-live="polite"></p>
+      <button class="text-link link-on-light body-s filter-reset" type="button" hidden>Clear filters</button>
+    </div>
+  </form>
+
+  <div class="cards-3 cards-list gap-32" id="properties-list">
+      <article class="property-card flex-column gap-12" data-area="kolonaki" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Lycabettus Penthouse in Kolonaki" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Lycabettus Penthouse</a></h2>
+          <p class="price heading-on-light">€1,450,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Kolonaki</a> · Penthouse</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>3<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>2<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>165 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="syntagma" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Syntagma Apartment in Syntagma" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Syntagma Apartment</a></h2>
+          <p class="price heading-on-light">€340,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Syntagma</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>1<span class="visually-hidden"> bedroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>1<span class="visually-hidden"> bathroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>58 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="kifisia" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Kifisia Garden Maisonette in Kifisia" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Kifisia Garden Maisonette</a></h2>
+          <p class="price heading-on-light">€1,150,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Kifisia</a> · Maisonette</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>3<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>2<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>180 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="koukaki" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1782229296264-795c13d0d100?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Koukaki Corner Apartment in Koukaki" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Koukaki Corner Apartment</a></h2>
+          <p class="price heading-on-light">€450,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Koukaki</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>2<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>2<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>95 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="mets" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1737879461339-86a5feaa6fd3?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Mets Neoclassical House in Mets" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Mets Neoclassical House</a></h2>
+          <p class="price heading-on-light">€1,250,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Mets</a> · Neoclassical house</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>5<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>3<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>230 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="vouliagmeni" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1741850419928-aa65b3d5e3a6?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Vouliagmeni Seafront Villa in Vouliagmeni" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Vouliagmeni Seafront Villa</a></h2>
+          <p class="price heading-on-light">€3,200,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Vouliagmeni</a> · Villa</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>4<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>4<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>320 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="glyfada" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1756645750229-489994aeffd7?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Glyfada Penthouse in Glyfada" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Glyfada Penthouse</a></h2>
+          <p class="price heading-on-light">€820,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Glyfada</a> · Penthouse</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>2<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>2<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>130 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="glyfada" data-status="for-sale">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Glyfada Garden Apartment in Glyfada" width="800" height="600" loading="lazy">
+          <span class="badge-2 status-on-photo">For sale</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Glyfada Garden Apartment</a></h2>
+          <p class="price heading-on-light">€330,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Glyfada</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>1<span class="visually-hidden"> bedroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>1<span class="visually-hidden"> bathroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>60 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="psychiko" data-status="under-contract">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Park View Residence in Psychiko" width="800" height="600" loading="lazy">
+          <span class="badge-4 status-on-photo">Under contract</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Park View Residence</a></h2>
+          <p class="price heading-on-light">€780,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Psychiko</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>2<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>2<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>120 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="pangrati" data-status="under-contract">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1660917794493-53c259447182?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Pangrati Studio Apartment in Pangrati" width="800" height="600" loading="lazy">
+          <span class="badge-4 status-on-photo">Under contract</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Pangrati Studio Apartment</a></h2>
+          <p class="price heading-on-light">€225,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Pangrati</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>1<span class="visually-hidden"> bedroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>1<span class="visually-hidden"> bathroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>55 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="plaka" data-status="sold">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1721043294825-be885cb56a44?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Neoclassical Apartment in Plaka" width="800" height="600" loading="lazy">
+          <span class="badge-3 status-on-photo">Sold</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Neoclassical Apartment</a></h2>
+          <p class="price heading-on-light">€880,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Plaka</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>2<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>2<span class="visually-hidden"> bathrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>110 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+      <article class="property-card flex-column gap-12" data-area="chalandri" data-status="sold">
+        <div class="card-photo photo-frame rounded-s">
+          <img class="photo ratio-4-3" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop&crop=entropy&q=70&fm=webp" alt="Chalandri Apartment in Chalandri" width="800" height="600" loading="lazy">
+          <span class="badge-3 status-on-photo">Sold</span>
+        </div>
+        <div class="flex-row flex-justify-between flex-align-start gap-16">
+          <h2 class="title-6 heading-on-light"><a class="card-title-link" href="property-lycabettus-penthouse.html">Chalandri Apartment</a></h2>
+          <p class="price heading-on-light">€360,000</p>
+        </div>
+        <p class="body-s detail-on-light"><a class="card-meta-link text-link link-on-light" href="neighborhood-kolonaki.html">Chalandri</a> · Apartment</p>
+        <ul class="list-reset spec-list body-s body-on-light">
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H10v5M6 12.5h1.5"/></svg>2<span class="visually-hidden"> bedrooms</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M5 21V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1.5M9 10h8l-1.5-2.5h-5zM10.5 13.5v1M13 13.5v1M15.5 13.5v1M11.75 17v1M14.25 17v1"/></svg>1<span class="visually-hidden"> bathroom</span></li>
+          <li class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>85 m²<span class="visually-hidden"> living space</span></li>
+        </ul>
+      </article>
+  </div>
+
+  <div class="filter-empty line-top line-bottom pad-tb-40 flex-column flex-align-start gap-16" hidden>
+    <p class="title-5 use-heading-font heading-on-light">No properties match these filters right now.</p>
+    <p class="body-m body-on-light measure">Try another neighborhood or status, or see every property.</p>
+    <button class="btn-outline filter-reset" type="button" data-all>Show every property</button>
+  </div>
+</section>
+
+<!-- Selling block (shared): the question, an invitation, then the first step of the form -->
+<section id="ask" class="ask boxed-l" aria-labelledby="ask-title">
+  <span class="ask-tick" aria-hidden="true"></span>
+  <h2 id="ask-title" class="ask-heading">Thinking of <span class="ask-mark">selling<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 10 C 38 4, 70 13, 104 8 S 164 3, 197 9"/></svg></span><span class="ask-q">?</span></h2>
+  <p class="ask-text">Tell us about it.</p>
+  <form class="ask-start" action="sell.html#valuation" method="get">
+    <label class="ask-label" for="ask-street">Street and cross street</label>
+    <div class="ask-row">
+      <input class="field-input" id="ask-street" name="street" type="text" autocomplete="street-address" placeholder="For example: Drakou St &amp; Veikou St">
+      <button class="btn-honey" type="submit">What is my home worth?</button>
+    </div>
+    <p class="ask-note">Free, with no obligation. We call you within one working day.</p>
+  </form>
+</section>
+
+</main>
+
+<footer class="bg-brand-2 boxed-l pad-tb-80 flex-column gap-40 body-on-dark">
+  <div class="footer-grid gap-40">
+    <div class="footer-intro flex-column gap-20">
+      <a class="footer-logo site-logo" href="index.html" aria-label="Larkline Estates, home"><img src="assets/logo/logo-on-dark.svg" alt="Larkline" width="250" height="48" loading="lazy"></a>
+      <p class="body-m body-on-dark measure">A small Athens agency for people who buy and sell homes.</p>
+      <div class="flex-row flex-wrap gap-12">
+        <a class="btn-outline-on-dark" href="tel:+302105550100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M8.5 3.5 5 4.5C4.5 12.5 11.5 19.5 19.5 19l1-3.5-4-2-2 2c-2-1-4-3-5-5l2-2z"/></svg>Call the office</a>
+      </div>
+    </div>
+    <div class="flex-column gap-12">
+      <h2 class="use-body-font sub-title subtitle-on-dark">Office</h2>
+      <p class="icon-item-top body-m"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Skoufa Street<br>Kolonaki, Athens</span></p>
+    </div>
+    <div class="flex-column gap-12">
+      <h2 class="use-body-font sub-title subtitle-on-dark">Contact</h2>
+      <ul class="list-reset contact-list flex-column gap-4 body-m">
+        <li><a class="icon-item link-on-dark" href="tel:+302105550100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M8.5 3.5 5 4.5C4.5 12.5 11.5 19.5 19.5 19l1-3.5-4-2-2 2c-2-1-4-3-5-5l2-2z"/></svg><span class="visually-hidden">Phone </span>+30 210 555 0100</a></li>
+        <li><a class="icon-item link-on-dark" href="mailto:hello@larkline.example"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg><span class="visually-hidden">Email </span>hello@larkline.example</a></li>
+      </ul>
+    </div>
+    <div class="flex-column gap-12">
+      <h2 class="use-body-font sub-title subtitle-on-dark">Explore</h2>
+      <ul class="list-reset contact-list flex-column gap-4 body-m">
+        <li><a class="link-on-dark" href="sell.html">Sell</a></li><li><a class="link-on-dark" href="properties.html">Properties</a></li><li><a class="link-on-dark" href="neighborhoods.html">Neighborhoods</a></li><li><a class="link-on-dark" href="index.html#about">About us</a></li><li><a class="link-on-dark" href="agents.html">Agents</a></li><li><a class="link-on-dark" href="journal.html">Journal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="line-top-dark pad-tb-24 flex-row flex-wrap flex-justify-between gap-12 body-s detail-on-dark">
+    <p>© 2026 Larkline Estates. Sales only, no rentals. <a class="link-on-dark" href="privacy-policy.html">Privacy policy</a></p>
+    <p>Prototype v2 of the WordPress theme. Photos of properties, streets and agents are temporary placeholders from Unsplash. Each page is a template: in WordPress every property, neighborhood, agent and article gets its own page from it; here they all open one example.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+</body>
+</html>

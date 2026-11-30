@@ -1,0 +1,785 @@
+/* =========================================================
+   Larkline Estates (Athens): LWPR CSS framework
+   Follows skills/skill-lwpr-css-framework.md (the official course skill).
+   Order: 1. :root variables  2. base tags  3. framework classes  4. project classes
+
+   Per-project choices (from notes.md):
+   - Brand: Aegean blue #1F4E6B. Backup: olive #5E6B3A (not used).
+   - Lights: warm marble off-white instead of blue tints (Larkline choice).
+   - Title scale: 1.2 mobile / 1.25 desktop (the "balanced" example).
+   - Fonts (decided in the plan): Newsreader for headings, Instrument Sans for body.
+   Contrast checked (WCAG): body dark-2 on light-1 13.3:1, light-2 on dark-1 13.4:1,
+   detail dark-3 on light-1 5.7:1, brand-2 links on light-1 10.5:1,
+   white text on brand-1 buttons 7.8:1.
+   ========================================================= */
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  /* Colors */
+  --primary-brand-1: #1F4E6B;
+  --primary-brand-2: #173A4F;
+  --primary-light-1: #F4F0E8;
+  --primary-light-2: #EAE4D8;
+  --primary-light-3: #D6D0C4;
+  --primary-dark-1:  #121E26;
+  --primary-dark-2:  #262624;
+  --primary-dark-3:  #5E5E5A;
+  --primary-honey-deep: #8C6A38;   /* honey for text and thin lines on the light pages (4.4:1 on light-1) */
+  --primary-honey:   #E3C9A0;   /* small warm touches on the dark blue only (italic phrase, drawn line): 7.5:1 on brand-2 */
+  --primary-transparent-1: #1F4E6B1F;
+  --primary-light-1-glass: #F4F0E8F2;   /* light-1 at 95%: the small header after scrolling */
+
+  /* Sizes (fixed, 4pt scale) */
+  --size-0: 0rem;
+  --size-4: 0.25rem;
+  --size-8: 0.5rem;
+  --size-12: 0.75rem;
+  --size-16: 1rem;
+  --size-20: 1.25rem;
+  --size-24: 1.5rem;
+  --size-32: clamp(1.75rem, 1.662rem + 0.376vw, 2rem);
+  --size-40: clamp(2.125rem, 1.993rem + 0.563vw, 2.5rem);
+  --size-48: clamp(2.5rem, 2.324rem + 0.751vw, 3rem);
+  --size-64: clamp(3.25rem, 2.986rem + 1.127vw, 4rem);
+  --size-80: clamp(3.875rem, 3.479rem + 1.69vw, 5rem);
+  --size-96: clamp(4.5rem, 3.972rem + 2.254vw, 6rem);
+  --size-128: clamp(5.8rem, 5.025rem + 3.305vw, 8rem);
+  --size-160: clamp(7rem, 5.944rem + 4.507vw, 10rem);
+
+  /* Font sizes (fixed) */
+  --title-subtitle: 0.875rem;
+  --body-size-l: 1.125rem;
+  --body-size-m: 1rem;
+  --body-size-s: 0.875rem;
+
+  /* Title sizes: calculated, ratios 1.2 (mobile) / 1.25 (desktop) */
+  --title-size-1: clamp(3rem, 2.6151rem + 1.7105vw, 3.8125rem);
+  --title-size-2: clamp(2.5rem, 2.2336rem + 1.1842vw, 3.0625rem);
+  --title-size-3: clamp(2.0625rem, 1.8849rem + 0.7895vw, 2.4375rem);
+  --title-size-4: clamp(1.75rem, 1.6612rem + 0.3947vw, 1.9375rem);
+  --title-size-5: clamp(1.4375rem, 1.3783rem + 0.2632vw, 1.5625rem);
+  --title-size-6: clamp(1.1875rem, 1.1579rem + 0.1316vw, 1.25rem);
+
+  /* Fonts (decided in the plan). Loaded from Google Fonts in each page. */
+  --heading-font: "Newsreader", Georgia, serif;
+  --body-font: "Instrument Sans", "Segoe UI", sans-serif;
+  --heading-weight: 400;   /* a light serif feels calm, like a hotel site */
+  --body-weight: 400;
+  --strong-weight: 600;    /* buttons and links */
+  --subtitle-weight: 700;
+
+  /* Radius: sharp and calm (smaller than the 8/16/32 defaults) */
+  --button-radius: 4px;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+
+  /* Shadows tinted with primary-dark-1 */
+  --shadow-s: 0 2px 8px #121E2614;
+  --shadow-m: 0 8px 24px #121E261F;
+  --shadow-l: 0 16px 48px #121E2633;
+
+  --transition: 0.2s ease;
+  --transition-slow: 0.6s ease;
+  --transition-reveal: 0.7s ease;
+  --transition-header: 0.4s ease;   /* the header changing size and color */
+
+  /* Project variables (Larkline) */
+  --error: #9A2A1C;               /* form errors only (6.6:1 on light-1) */
+  --header-height: 4.5rem;         /* the header: one height at the top and after scrolling, so nothing moves; the page keeps this much room for it */
+  --header-height-compact: 4.5rem; /* same as above on purpose: only the colors change after scrolling (see js/main.js) */
+  --logo-height: 3rem;
+  --logo-height-footer: 3rem;
+  --field-height: 3.25rem;
+  --measure: 36rem;               /* comfortable line length for text */
+  --measure-wide: 46rem;
+  --hero-photo-max: 42rem;
+  --hero-photo-max-phone: 20rem;
+  --contact-bar-height: 4.25rem;
+  --icon-size: 1.125rem;          /* 18px line icons */   /* the Call / WhatsApp bar on phones */  /* the hero never fills the whole phone screen */
+}
+
+/* ---------- 2. BASE TAGS ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: var(--size-0);
+  font-family: var(--body-font);
+  font-size: var(--body-size-m);
+  font-weight: var(--body-weight);
+  line-height: 160%;
+  color: var(--primary-dark-2);
+  background-color: var(--primary-light-1);
+}
+h1, h2, h3, h4, h5, h6 { margin: var(--size-0); font-family: var(--heading-font); font-weight: var(--heading-weight); text-wrap: balance; }
+h1 { font-size: var(--title-size-1); line-height: 110%; }
+h2 { font-size: var(--title-size-2); line-height: 115%; }
+h3 { font-size: var(--title-size-3); line-height: 120%; }
+h4 { font-size: var(--title-size-4); line-height: 125%; }
+h5 { font-size: var(--title-size-5); line-height: 130%; }
+h6 { font-size: var(--title-size-6); line-height: 130%; }
+p, ul, ol { margin: var(--size-0); }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--primary-brand-1); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .opening-mark path, html.js .ask-mark path { stroke-dashoffset: 0; }   /* the drawn lines simply show */
+}
+
+/* ---------- 3. FRAMEWORK CLASSES ---------- */
+
+/* Typography: size */
+.title-1 { font-size: var(--title-size-1); font-weight: var(--heading-weight); line-height: 110%; }
+.title-2 { font-size: var(--title-size-2); font-weight: var(--heading-weight); line-height: 115%; }
+.title-3 { font-size: var(--title-size-3); font-weight: var(--heading-weight); line-height: 120%; }
+.title-4 { font-size: var(--title-size-4); font-weight: var(--heading-weight); line-height: 125%; }
+.title-5 { font-size: var(--title-size-5); font-weight: var(--heading-weight); line-height: 130%; }
+.title-6 { font-size: var(--title-size-6); font-weight: var(--heading-weight); line-height: 130%; }
+.body-l { font-size: var(--body-size-l); font-weight: var(--body-weight); line-height: 160%; }
+.body-m { font-size: var(--body-size-m); font-weight: var(--body-weight); line-height: 160%; }
+.body-s { font-size: var(--body-size-s); font-weight: var(--body-weight); line-height: 160%; }
+.sub-title { font-size: var(--title-subtitle); font-weight: var(--subtitle-weight); line-height: 140%; text-transform: uppercase; letter-spacing: 0.12em; }
+.text-link { font-weight: var(--strong-weight); text-decoration: underline; }
+.use-heading-font { font-family: var(--heading-font); }
+.use-italic { font-style: italic; }
+.accent-on-dark { color: var(--primary-honey); }
+.use-body-font { font-family: var(--body-font); }
+
+/* Typography: color roles
+   On dark, subtitle and link use light tones instead of brand-1:
+   Aegean blue on the blue-black dark-1 is too low in contrast. */
+.heading-on-light  { color: var(--primary-dark-1); }
+.body-on-light     { color: var(--primary-dark-2); }
+.detail-on-light   { color: var(--primary-dark-3); }
+.subtitle-on-light { color: var(--primary-brand-2); }
+.link-on-light     { color: var(--primary-brand-2); transition: color var(--transition); }
+.link-on-light:hover { color: var(--primary-dark-1); }
+.heading-on-dark   { color: var(--primary-light-1); }
+.body-on-dark      { color: var(--primary-light-2); }
+.detail-on-dark    { color: var(--primary-light-3); }
+.subtitle-on-dark  { color: var(--primary-light-3); }
+.link-on-dark      { color: var(--primary-light-2); transition: color var(--transition); }
+.link-on-dark:hover { color: var(--primary-light-1); }
+
+/* Backgrounds */
+.bg-light-1 { background-color: var(--primary-light-1); }
+.bg-light-2 { background-color: var(--primary-light-2); }
+.bg-light-3 { background-color: var(--primary-light-3); }
+.bg-dark-1 { background-color: var(--primary-dark-1); }
+.bg-dark-2 { background-color: var(--primary-dark-2); }
+.bg-dark-3 { background-color: var(--primary-dark-3); }
+.bg-brand-1 { background-color: var(--primary-brand-1); }
+.bg-brand-2 { background-color: var(--primary-brand-2); }   /* header, footer and phone menu: dark Aegean #173A4F, chosen 28 Nov 2026 */
+
+/* Buttons (complete components) */
+.btn-solid, .btn-outline, .btn-honey, .btn-solid-on-dark, .btn-outline-on-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--size-8);
+  padding: var(--size-12) var(--size-20);   /* slimmer than the default: calmer next to the text */
+  font-family: var(--body-font); font-size: var(--body-size-m); font-weight: var(--strong-weight); line-height: 1;
+  text-decoration: none; cursor: pointer;
+  border-width: 1px; border-style: solid; border-radius: var(--button-radius);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+.btn-solid { color: var(--primary-light-1); background-color: var(--primary-brand-1); border-color: var(--primary-brand-1); }
+.btn-solid:hover { background-color: var(--primary-brand-2); border-color: var(--primary-brand-2); }
+.btn-outline { color: var(--primary-brand-2); background-color: transparent; border-color: var(--primary-brand-1); }
+.btn-outline:hover { color: var(--primary-light-1); background-color: var(--primary-brand-1); }
+.btn-honey { color: var(--primary-dark-1); background-color: var(--primary-honey); border-color: var(--primary-honey); }   /* the main button on the dark blue, in honey */
+.btn-honey:hover { background-color: var(--primary-light-1); border-color: var(--primary-light-1); }
+.btn-solid-on-dark { color: var(--primary-dark-1); background-color: var(--primary-light-1); border-color: var(--primary-light-1); }
+.btn-solid-on-dark:hover { background-color: var(--primary-light-2); border-color: var(--primary-light-2); }
+.btn-outline-on-dark { color: var(--primary-light-1); background-color: transparent; border-color: var(--primary-light-1); }
+.btn-outline-on-dark:hover { color: var(--primary-dark-1); background-color: var(--primary-light-1); }
+
+/* Layout: boxed containers (left/right padding only) */
+.boxed-s    { padding-left: max(5%, calc((100% - 47.5rem) / 2)); padding-right: max(5%, calc((100% - 47.5rem) / 2)); }
+.boxed-m    { padding-left: max(5%, calc((100% - 70rem) / 2));   padding-right: max(5%, calc((100% - 70rem) / 2)); }
+.boxed-l    { padding-left: max(5%, calc((100% - 77.5rem) / 2)); padding-right: max(5%, calc((100% - 77.5rem) / 2)); }
+.boxed-full { padding-left: 5%; padding-right: 5%; }
+
+/* Rounded corners (not for buttons or components) */
+.rounded-zero { border-radius: var(--size-0); }
+.rounded-s    { border-radius: var(--radius-s); }
+.rounded-m    { border-radius: var(--radius-m); }
+.rounded-l    { border-radius: var(--radius-l); }
+.rounded-full { border-radius: 9999px; }
+
+/* Shadows (one size per section) */
+.shadow-s { box-shadow: var(--shadow-s); }
+.shadow-m { box-shadow: var(--shadow-m); }
+.shadow-l { box-shadow: var(--shadow-l); }
+
+/* Divider and hidden */
+.divider { border: 0; border-top: 1px solid var(--primary-light-3); margin-top: var(--size-40); margin-bottom: var(--size-40); }
+.hidden { display: none; }
+
+/* Spacing: all sides OR axis classes, never both */
+.pad-0 { padding: var(--size-0); }
+.pad-4 { padding: var(--size-4); }
+.pad-8 { padding: var(--size-8); }
+.pad-12 { padding: var(--size-12); }
+.pad-16 { padding: var(--size-16); }
+.pad-20 { padding: var(--size-20); }
+.pad-24 { padding: var(--size-24); }
+.pad-32 { padding: var(--size-32); }
+.pad-40 { padding: var(--size-40); }
+.pad-48 { padding: var(--size-48); }
+.pad-64 { padding: var(--size-64); }
+.pad-80 { padding: var(--size-80); }
+.pad-96 { padding: var(--size-96); }
+.pad-128 { padding: var(--size-128); }
+.pad-160 { padding: var(--size-160); }
+.pad-tb-0 { padding-top: var(--size-0); padding-bottom: var(--size-0); }
+.pad-tb-4 { padding-top: var(--size-4); padding-bottom: var(--size-4); }
+.pad-tb-8 { padding-top: var(--size-8); padding-bottom: var(--size-8); }
+.pad-tb-12 { padding-top: var(--size-12); padding-bottom: var(--size-12); }
+.pad-tb-16 { padding-top: var(--size-16); padding-bottom: var(--size-16); }
+.pad-tb-20 { padding-top: var(--size-20); padding-bottom: var(--size-20); }
+.pad-tb-24 { padding-top: var(--size-24); padding-bottom: var(--size-24); }
+.pad-tb-32 { padding-top: var(--size-32); padding-bottom: var(--size-32); }
+.pad-tb-40 { padding-top: var(--size-40); padding-bottom: var(--size-40); }
+.pad-tb-48 { padding-top: var(--size-48); padding-bottom: var(--size-48); }
+.pad-tb-64 { padding-top: var(--size-64); padding-bottom: var(--size-64); }
+.pad-tb-80 { padding-top: var(--size-80); padding-bottom: var(--size-80); }
+.pad-tb-96 { padding-top: var(--size-96); padding-bottom: var(--size-96); }
+.pad-tb-128 { padding-top: var(--size-128); padding-bottom: var(--size-128); }
+.pad-tb-160 { padding-top: var(--size-160); padding-bottom: var(--size-160); }
+.pad-lr-0 { padding-left: var(--size-0); padding-right: var(--size-0); }
+.pad-lr-4 { padding-left: var(--size-4); padding-right: var(--size-4); }
+.pad-lr-8 { padding-left: var(--size-8); padding-right: var(--size-8); }
+.pad-lr-12 { padding-left: var(--size-12); padding-right: var(--size-12); }
+.pad-lr-16 { padding-left: var(--size-16); padding-right: var(--size-16); }
+.pad-lr-20 { padding-left: var(--size-20); padding-right: var(--size-20); }
+.pad-lr-24 { padding-left: var(--size-24); padding-right: var(--size-24); }
+.pad-lr-32 { padding-left: var(--size-32); padding-right: var(--size-32); }
+.pad-lr-40 { padding-left: var(--size-40); padding-right: var(--size-40); }
+.pad-lr-48 { padding-left: var(--size-48); padding-right: var(--size-48); }
+.pad-lr-64 { padding-left: var(--size-64); padding-right: var(--size-64); }
+.pad-lr-80 { padding-left: var(--size-80); padding-right: var(--size-80); }
+.pad-lr-96 { padding-left: var(--size-96); padding-right: var(--size-96); }
+.pad-lr-128 { padding-left: var(--size-128); padding-right: var(--size-128); }
+.pad-lr-160 { padding-left: var(--size-160); padding-right: var(--size-160); }
+
+/* Flex and gap (no default gap; gap stops at 40) */
+.flex-row    { display: flex; flex-direction: row; }
+.flex-column { display: flex; flex-direction: column; }
+.flex-wrap   { flex-wrap: wrap; }
+.flex-align-start   { align-items: flex-start; }
+.flex-align-center  { align-items: center; }
+.flex-align-end     { align-items: flex-end; }
+.flex-align-stretch { align-items: stretch; }
+.flex-justify-start   { justify-content: flex-start; }
+.flex-justify-center  { justify-content: center; }
+.flex-justify-end     { justify-content: flex-end; }
+.flex-justify-between { justify-content: space-between; }
+.gap-0 { row-gap: var(--size-0); column-gap: var(--size-0); }
+.gap-4 { row-gap: var(--size-4); column-gap: var(--size-4); }
+.gap-8 { row-gap: var(--size-8); column-gap: var(--size-8); }
+.gap-12 { row-gap: var(--size-12); column-gap: var(--size-12); }
+.gap-16 { row-gap: var(--size-16); column-gap: var(--size-16); }
+.gap-20 { row-gap: var(--size-20); column-gap: var(--size-20); }
+.gap-24 { row-gap: var(--size-24); column-gap: var(--size-24); }
+.gap-32 { row-gap: var(--size-32); column-gap: var(--size-32); }
+.gap-40 { row-gap: var(--size-40); column-gap: var(--size-40); }
+.text-start  { text-align: start; }
+.text-center { text-align: center; }
+.text-end    { text-align: end; }
+
+/* Components */
+.card {
+  background-color: var(--primary-light-1);
+  border-width: 1px; border-style: solid; border-color: var(--primary-light-3);
+  border-radius: var(--radius-m);
+}
+.badge-1 {
+  display: inline-block;
+  font-size: var(--body-size-s); font-weight: var(--strong-weight); letter-spacing: 0.03em;
+  padding: var(--size-4) var(--size-12);
+  border-radius: 9999px;
+  background-color: var(--primary-transparent-1);
+  color: var(--primary-brand-2);
+}
+
+/* ---------- 4. PROJECT CLASSES (Larkline) ----------
+   Larkline-only classes. They follow the same rules as the framework:
+   one property, one owner; components are complete; values come from variables.
+   Breakpoints: 1024px (tablet), 760px (phone). */
+
+/* Base additions */
+html { scroll-behavior: smooth; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.list-reset { list-style: none; margin: var(--size-0); padding: var(--size-0); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.measure { max-width: var(--measure); }
+.measure-wide { max-width: var(--measure-wide); }
+
+/* The one accent headline (Aegean blue). Not a color role: used once per site. */
+.headline-accent { color: var(--primary-brand-1); }
+
+/* Thin architectural lines */
+.line-top    { border-top: 1px solid var(--primary-light-3); }
+.line-bottom { border-bottom: 1px solid var(--primary-light-3); }
+.line-top-dark { border-top: 1px solid var(--primary-dark-3); }
+
+/* ---------- Header ---------- */
+/* The header stays on top of the page and never hides. At the top it is the full dark bar.
+   After about 100 px of scrolling it becomes small and light (the page color, a thin line under it);
+   it turns full and dark again only near the top (under 60 px). Two points, so it never flickers. See js/main.js. */
+body { padding-top: var(--header-height); }   /* room for the header */
+html { scroll-padding-top: var(--header-height-compact); }   /* a jump to a section stops under the small header */
+.site-header {
+  position: fixed; top: var(--size-0); left: var(--size-0); right: var(--size-0); z-index: 50;
+  height: var(--header-height); padding-top: var(--size-0); padding-bottom: var(--size-0);   /* an exact height, so the room kept for it always matches; the content is centered in it */
+  transition: background-color var(--transition-header), height var(--transition-header), box-shadow var(--transition-header), color var(--transition-header);
+}
+.site-header.is-compact {
+  height: var(--header-height-compact);
+  background-color: var(--primary-light-1-glass);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  box-shadow: 0 1px 0 var(--primary-light-3);
+  color: var(--primary-dark-1);
+}
+.site-header.is-compact .nav-link { color: var(--primary-dark-1); }
+.site-header.is-compact .menu-toggle { color: var(--primary-dark-1); }
+.site-header.is-compact .menu-icon span { background-color: var(--primary-dark-1); }
+.site-header .btn-solid-on-dark { color: var(--primary-light-1); background-color: rgb(244 240 232 / 0.1); border-color: rgb(244 240 232 / 0.4); }   /* on the dark header: a soft outline, not a white block (same size as when it turns solid) */
+.site-header .btn-solid-on-dark:hover { color: var(--primary-dark-1); background-color: var(--primary-light-1); border-color: var(--primary-light-1); }
+.site-header .btn-solid-on-dark { transition: background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition-header), visibility var(--transition-header); }
+/* Wide screens: the button is there when the page opens and fades away once you scroll, because the page has its own "What is my home worth?" buttons.
+   It keeps its place, so the menu does not move. Back at the top it returns. (On narrow screens it lives inside the folded menu and stays.) */
+@media (min-width: 1151px) {
+  .site-header.is-compact .main-nav > .btn-solid-on-dark { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.site-header.is-compact .btn-solid-on-dark { color: var(--primary-light-1); background-color: var(--primary-brand-1); border-color: var(--primary-brand-1); }
+.site-header.is-compact .btn-solid-on-dark:hover { background-color: var(--primary-brand-2); border-color: var(--primary-brand-2); }
+/* Logo: the light logo on the dark bar, the dark logo on the light bar. They cross-fade. */
+.site-logo { display: block; position: relative; line-height: 0; }
+.site-logo img { height: var(--logo-height); width: auto; transition: opacity var(--transition-header); }
+.site-logo .logo-on-light { position: absolute; top: var(--size-0); left: var(--size-0); opacity: 0; }
+.site-header.is-compact .logo-on-dark { opacity: 0; }
+.site-header.is-compact .logo-on-light { opacity: 1; }
+.main-nav { display: flex; align-items: center; gap: var(--size-32); }
+.nav-links { display: flex; align-items: center; gap: var(--size-24); }
+.nav-link {
+  font-size: var(--title-size-6); font-weight: var(--strong-weight); text-decoration: none;
+  padding-top: var(--size-8); padding-bottom: var(--size-8);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-position: left bottom; background-repeat: no-repeat;
+  transition: background-size var(--transition), color var(--transition);
+}
+.nav-link:hover, .nav-link[aria-current="page"] { background-size: 100% 1px; }
+.menu-toggle {
+  display: none; align-items: center; gap: var(--size-8);
+  padding: var(--size-12) var(--size-0);
+  font-family: var(--body-font); font-size: var(--body-size-m); font-weight: var(--strong-weight);
+  color: var(--primary-light-1); background-color: transparent; border-width: 0; cursor: pointer;
+}
+.menu-icon { display: inline-flex; flex-direction: column; gap: var(--size-4); width: var(--size-20); }
+.menu-icon span { display: block; height: 1px; background-color: var(--primary-light-1); transition: transform var(--transition), opacity var(--transition); }
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+/* ---------- Grids ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.grid-split-reverse { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.grid-aside { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.grid-main-aside { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; }
+.span-all { grid-column: 1 / -1; }
+/* Card rows: a grid on desktop, a sideways scroll on phones (see the phone section) */
+.cards-4   { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cards-3   { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Agent tiles in a row share three lines (photo, name and areas, contacts), so the phone, WhatsApp and email rows start at the same height. */
+.team-grid > article { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+
+/* ---------- Photos ---------- */
+.photo { display: block; width: 100%; object-fit: cover; background-color: var(--primary-light-2); }
+.ratio-4-5  { aspect-ratio: 4 / 5; }
+.ratio-4-3  { aspect-ratio: 4 / 3; }
+.ratio-3-2  { aspect-ratio: 3 / 2; }
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+.photo-frame { overflow: hidden; background-color: var(--primary-light-2); }
+a.photo-frame { display: block; }   /* a photo that is also a link (agent tiles) */
+.photo-frame img { transition: transform var(--transition-slow); }
+a.photo-frame:hover img, .property-card:hover .photo-frame img, .area-tile:hover .photo-frame img { transform: scale(1.03); }
+/* A photo that did not load becomes a calm empty box (see js/main.js) */
+img.img-missing { visibility: hidden; }
+.bg-light-2 .photo-frame, .bg-light-2 .photo { background-color: var(--primary-light-3); }
+
+/* ---------- Hero (the older split with a photo on the page color; kept as a component) ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+.hero-photo { aspect-ratio: 4 / 5; max-height: var(--hero-photo-max); }
+
+/* ---------- Opening (the home page's first block): the sentence on the dark blue, the real photo melting into it ---------- */
+.opening { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); min-height: clamp(26rem, 62vh, 36rem); background-color: var(--primary-brand-2); color: var(--primary-light-2); }
+.opening-copy { display: flex; flex-direction: column; justify-content: center; padding: var(--size-64) var(--size-64) var(--size-64) max(5%, calc((100vw - 77.5rem) / 2)); }
+.opening-lead { display: block; font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 130%; font-weight: 400; margin-bottom: var(--size-16); color: var(--primary-light-2); }
+.opening-title { font-family: var(--heading-font); font-weight: 400; color: var(--primary-light-1); }
+.opening-line { display: block; font-style: italic; font-size: clamp(2.125rem, 1.2rem + 3.4vw, 4.5rem); line-height: 1.08; letter-spacing: -0.015em; }
+.opening-mark { position: relative; white-space: nowrap; }
+.opening-mark svg { position: absolute; left: -3%; width: 106%; bottom: -0.16em; height: 0.3em; overflow: visible; }
+.opening-mark path { fill: none; stroke: var(--primary-honey); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-line 0.9s ease-out 1.1s forwards; }
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+.opening-media { position: relative; overflow: hidden; }
+.opening-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; transform-origin: 40% 50%; filter: sepia(0.14) saturate(1.06) brightness(1.03); animation: slow-zoom 18s cubic-bezier(0.25, 0.5, 0.3, 1) both; }
+@keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+.opening-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--primary-brand-2) 0%, rgb(23 58 79 / 0.55) 12%, rgb(23 58 79 / 0) 38%); pointer-events: none; }   /* the photo melts into the blue */
+/* The steam sentence: hidden until js/main.js starts it; the script always ends with it clear and still (also on an error) */
+.js .steam-in { opacity: 0; will-change: filter, opacity, transform; animation: steam-failsafe 0.01s 9s forwards; }   /* if the script ever fails, the sentence still shows after 9 seconds */
+@keyframes steam-failsafe { to { opacity: 1; filter: none; transform: none; } }
+
+/* ---------- Closing blocks (one frame, shared by every template): the selling block, the visit block (property page) and the buyer block (buyer articles).
+   Dark blue, centered: a honey tick, a big italic question with one word underlined by a hand-drawn honey line (it draws when the block comes into view,
+   js/main.js), one short line, then the action. ---------- */
+.ask { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--size-24); padding-top: var(--size-96); padding-bottom: var(--size-96); background-color: var(--primary-brand-2); color: var(--primary-light-2); }
+.ask + footer { border-top: 1px solid rgb(244 240 232 / 0.12); }   /* a closing block right above the footer: a fine line keeps them apart */
+.ask-tick { display: block; width: 3.5rem; height: 3px; background-color: var(--primary-honey); border-radius: 9999px; }
+.ask-heading { font-family: var(--heading-font); font-style: italic; font-weight: 400; font-size: clamp(2.25rem, 0.4rem + 9.4vw, 6rem); line-height: 1.04; letter-spacing: -0.02em; color: var(--primary-light-1); text-wrap: balance; }
+.ask-q { color: var(--primary-honey); margin-left: 0.04em; }
+.ask-mark { position: relative; white-space: nowrap; }
+.ask-mark svg { position: absolute; left: -3%; width: 106%; bottom: -0.14em; height: 0.3em; overflow: visible; }
+.ask-mark path { fill: none; stroke: var(--primary-honey); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .ask-mark path { stroke-dashoffset: 1; }   /* hidden until the block is seen; without JavaScript the line simply shows */
+.js .ask.is-drawn .ask-mark path { animation: draw-line 0.9s ease-out 0.2s forwards; }
+.ask-text { max-width: 34rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 150%; color: var(--primary-light-2); }
+.ask-start { display: flex; flex-direction: column; align-items: stretch; gap: var(--size-8); width: 100%; max-width: 38rem; text-align: left; }
+.ask-label { font-size: var(--body-size-s); font-weight: var(--strong-weight); color: var(--primary-light-2); }
+.ask-row { display: flex; gap: var(--size-12); }
+.ask-row .field-input { flex: 1; border-color: var(--primary-light-1); }
+.ask-row .field-input:focus-visible { outline: 2px solid var(--primary-honey); outline-offset: 2px; }
+.ask-row .btn-honey { flex: none; }
+.ask-note { font-size: var(--body-size-s); color: var(--primary-light-3); }
+.ask .agent-buttons { align-items: center; }
+.ask .agent-buttons .flex-row { justify-content: center; }
+
+/* ---------- Facts row (thin lines, like a plan drawing) ---------- */
+.fact-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--primary-light-3); }
+.fact { padding-top: var(--size-24); padding-right: var(--size-24); border-right: 1px solid var(--primary-light-3); }
+.fact:last-child { border-right-width: 0; }
+.fact + .fact { padding-left: var(--size-24); }
+/* Every fact title takes two lines of space and is centered (both ways); the texts below are centered too and all start on the same line. */
+.fact-title { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 100%; min-height: calc(var(--title-size-5) * 2.1); }   /* a tighter line space: the two-line titles read as one unit */
+.fact-text { text-align: center; }
+
+/* ---------- Property card (the same everywhere) ---------- */
+.property-card { position: relative; }
+/* Cards in a row share the same four lines (photo, title and price, neighborhood, details),
+   so a two-line title pushes the neighborhood and the details down in every card of that row. */
+.cards-4 > .property-card, .cards-3 > .property-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+.cards-4 > :not(.property-card), .cards-3 > :not(.property-card) { grid-row: span 4; }   /* a note box in a card row is as tall as the cards */
+.card-title-link { text-decoration: none; }
+.card-title-link::after { content: ""; position: absolute; inset: 0; }   /* the whole card is clickable */
+.card-title-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+/* Keyboard focus: the ring goes around the whole card (the title link covers it), not only around the title */
+.card-title-link:focus-visible, .area-tile-link:focus-visible { outline: none; }
+.property-card:has(.card-title-link:focus-visible), .area-tile:has(.area-tile-link:focus-visible) { outline: 2px solid var(--primary-brand-1); outline-offset: 4px; }
+.card-meta-link { position: relative; z-index: 1; }   /* neighborhood link stays its own link */
+.card-photo { position: relative; }
+.status-on-photo { position: absolute; top: var(--size-12); left: var(--size-12); }
+.spec-list { display: flex; flex-wrap: wrap; column-gap: var(--size-20); row-gap: var(--size-4); }
+/* Icons: thin line, charcoal (they take the color of the text around them) */
+.icon { flex: none; width: var(--icon-size); height: var(--icon-size); }
+.icon-item { display: inline-flex; align-items: center; gap: var(--size-8); }
+.icon-item-top { display: flex; align-items: flex-start; gap: var(--size-8); }
+.icon-item-top .icon { margin-top: var(--size-4); }
+.spec-list .icon, .contact-list .icon { color: var(--primary-dark-2); }
+.body-on-dark .contact-list .icon, .icon-item-top .icon { color: var(--primary-light-3); }
+.price { font-family: var(--heading-font); font-size: var(--title-size-6); line-height: 130%; white-space: nowrap; }
+
+/* Status labels: quiet, never blue */
+.status-on-page { border: 1px solid var(--primary-light-3); }   /* on the light page a thin line keeps the off-white "For sale" label visible */
+.badge-2 {
+  display: inline-block;
+  font-size: var(--body-size-s); font-weight: var(--strong-weight); letter-spacing: 0.03em;
+  padding: var(--size-4) var(--size-12);
+  border-radius: 9999px;
+  background-color: var(--primary-light-1);
+  color: var(--primary-dark-1);
+}
+.badge-3 {
+  display: inline-block;
+  font-size: var(--body-size-s); font-weight: var(--strong-weight); letter-spacing: 0.03em;
+  padding: var(--size-4) var(--size-12);
+  border-radius: 9999px;
+  background-color: var(--primary-dark-1);
+  color: var(--primary-light-1);
+}
+.badge-4 {
+  display: inline-block;
+  font-size: var(--body-size-s); font-weight: var(--strong-weight); letter-spacing: 0.03em;
+  padding: var(--size-4) var(--size-12);
+  border-radius: 9999px;
+  background-color: var(--primary-light-2);
+  color: var(--primary-dark-1);
+}
+
+/* ---------- Neighborhood tiles (explore by neighborhood) ---------- */
+.area-tile { position: relative; }
+.area-tile-link { text-decoration: none; }
+.area-tile-link::after { content: ""; position: absolute; inset: 0; }   /* only inside .area-tile, which is position: relative */
+/* A plain link on a name or title (agents, articles). Unlike .area-tile-link and .card-title-link it does not stretch over its block. */
+.name-link { text-decoration: none; }
+.name-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.area-tile-text { min-height: 100%; }
+
+/* ---------- Agents ---------- */
+.agent-portrait { aspect-ratio: 4 / 5; }
+/* Agent and neighborhood tiles: names and descriptions are centered under the photo.
+   The contact rows stay left-aligned inside a block of one fixed width, centered under the photo,
+   so the phone, WhatsApp and mail icons form a straight vertical line (and the same line in every tile). */
+.tile-text { text-align: center; }
+.contact-block { width: min(100%, 12rem); margin-left: auto; margin-right: auto; }
+.contact-block a { overflow-wrap: anywhere; }   /* a long address wraps instead of pushing the column wider */
+.contact-list a { text-decoration: none; }
+.contact-list a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.agent-card { position: sticky; top: calc(var(--header-height-compact) + var(--size-24)); }   /* the header is small by the time the card sticks */
+.agent-card-head { display: grid; grid-template-columns: var(--size-96) minmax(0, 1fr); align-items: center; }
+.agent-here { align-self: stretch; max-width: var(--measure); }   /* neighborhood page: the agent block under the story */
+
+/* ---------- Quote ---------- */
+.quote { margin: var(--size-0); }
+.quote-text { font-family: var(--heading-font); }
+
+/* ---------- Journal list ---------- */
+/* Homes archive: the filter bar (two selects from the data) and the live result line */
+.filter-bar { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 16rem) auto minmax(0, 1fr); align-items: end; }
+.filter-result { grid-column: -2 / -1; align-items: flex-end; text-align: right; justify-self: end; }
+button.text-link { padding: var(--size-0); background-color: transparent; border-width: 0; font-family: var(--body-font); cursor: pointer; }
+.cards-list > .property-card.is-filtered-out { display: none; }
+/* Neighborhood page: the small switch to another neighborhood, under the intro */
+.area-switch .field-input { width: 16rem; }
+.journal-item { display: grid; grid-template-columns: var(--size-48) minmax(0, 1fr); align-items: baseline; }
+.journal-number { font-family: var(--heading-font); }
+
+/* ---------- Forms ---------- */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field { display: flex; flex-direction: column; gap: var(--size-8); }
+.field-label { font-size: var(--body-size-s); font-weight: var(--strong-weight); color: var(--primary-dark-1); }
+.field-input {
+  width: 100%; min-height: var(--field-height);
+  padding: var(--size-12) var(--size-16);
+  font-family: var(--body-font); font-size: var(--body-size-m); color: var(--primary-dark-1);
+  background-color: var(--primary-light-1);
+  border-width: 1px; border-style: solid; border-color: var(--primary-dark-3); border-radius: var(--radius-s);
+  transition: border-color var(--transition);
+}
+.field-input:hover { border-color: var(--primary-dark-1); }
+.field-input:focus-visible { outline: 2px solid var(--primary-brand-1); outline-offset: 1px; border-color: var(--primary-brand-1); }
+.field-input[aria-invalid="true"] { border-color: var(--error); }
+.field-error { font-size: var(--body-size-s); color: var(--error); min-height: 0; }
+.field-error:empty { display: none; }
+.field-check { display: flex; align-items: flex-start; gap: var(--size-12); cursor: pointer; }
+.field-checkbox { flex: none; width: var(--size-20); height: var(--size-20); margin: var(--size-0); margin-top: var(--size-4); accent-color: var(--primary-brand-1); cursor: pointer; }
+.field-checkbox:focus-visible { outline: 2px solid var(--primary-brand-1); outline-offset: 2px; }
+.field-checkbox[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+.form-success:focus { outline: none; }
+/* One-tap answers (optional questions of the valuation form): radio buttons that look like small pills */
+.chip-group { display: flex; flex-direction: column; gap: var(--size-8); min-width: 0; margin: var(--size-0); padding: var(--size-0); border-width: 0; }
+.chip-group legend { padding: var(--size-0); margin-bottom: var(--size-8); }
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--size-8); }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: var(--size-8) var(--size-16); font-size: var(--body-size-s); color: var(--primary-dark-1); background-color: var(--primary-light-1); border: 1px solid var(--primary-light-3); border-radius: 9999px; transition: background-color var(--transition), border-color var(--transition), color var(--transition); }
+.chip:hover span { border-color: var(--primary-dark-3); }
+.chip input:checked + span { color: var(--primary-light-1); background-color: var(--primary-brand-1); border-color: var(--primary-brand-1); }
+.chip input:focus-visible + span { outline: 2px solid var(--primary-brand-1); outline-offset: 2px; }
+/* "Optional": always visible, never small print. A honey tag on every optional question, a bigger one on the heading, and a tinted panel around the whole part */
+.optional-part { padding: var(--size-24); background-color: var(--primary-light-2); border-radius: var(--radius-s); }
+.optional-part .chip span { background-color: var(--primary-light-1); }
+.optional-tag { display: inline-block; padding: 2px var(--size-8); font-size: 0.75rem; font-weight: var(--strong-weight); letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary-dark-1); background-color: var(--primary-honey); border-radius: 9999px; vertical-align: 0.1em; }
+.optional-tag-big { font-size: 0.875rem; padding: var(--size-4) var(--size-12); }
+/* Who will call: appears as soon as a neighborhood is chosen */
+.agent-match { display: flex; align-items: center; gap: var(--size-16); padding: var(--size-16); background-color: var(--primary-light-2); border-left: 3px solid var(--primary-honey); border-radius: var(--radius-s); }
+.agent-match[hidden] { display: none; }
+.agent-match-photo { flex: none; width: 4rem; height: 5rem; object-fit: cover; border-radius: var(--radius-s); background-color: var(--primary-light-3); }
+.js .agent-match.is-new { animation: enter-rise 0.4s ease-out both; }
+/* A photo that has not been sent yet: a calm box with its field name */
+.photo-wait { display: flex; align-items: center; justify-content: center; padding: var(--size-24); text-align: center; background-color: var(--primary-light-2); }
+/* A title marked with its preferred line breaks (see phrases() in the generator): each phrase wraps as one piece */
+.phrase { display: inline-block; }
+/* A temporary close detail of the office photo (About section, until its own photo is sent): the table and the coffee, not the same view as the opening */
+.photo-detail { object-position: 30% 85%; transform: scale(1.7); transform-origin: 30% 85%; }
+.photo-frame:hover .photo-detail { transform: scale(1.7); }
+
+/* ---------- Placeholder notes (clearly marked, for missing client content) ---------- */
+.placeholder-note {
+  padding: var(--size-16) var(--size-20);
+  font-size: var(--body-size-s); color: var(--primary-dark-3);
+  background-color: var(--primary-light-2);
+  border-width: 1px; border-style: dashed; border-color: var(--primary-dark-3); border-radius: var(--radius-s);
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb { display: flex; flex-wrap: wrap; gap: var(--size-8); }
+.breadcrumb li + li::before { content: "/"; margin-right: var(--size-8); color: var(--primary-dark-3); }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.page-head .breadcrumb li + li::before { color: var(--primary-light-3); }   /* the separator on the dark page head */
+
+/* ---------- Page head (top-level pages: Properties, Neighborhoods, Agents, Journal, standard pages) ----------
+   A short dark band that continues the header: just the big title and a thin line. No intro, no breadcrumb (the menu shows where you are). */
+.page-head { padding-top: var(--size-24); padding-bottom: var(--size-32); }
+.title-display { font-family: var(--heading-font); font-weight: 400; font-size: clamp(3.25rem, 1.6rem + 8.4vw, 9rem); line-height: 0.92; letter-spacing: -0.025em; hyphens: auto; overflow-wrap: break-word; }
+.page-head .title-display { color: var(--primary-light-1); }
+.draw-line { display: block; height: 1px; background-color: currentColor; opacity: 0.3; transform-origin: left; animation: draw-line-x 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both; }
+@keyframes draw-line-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.enter-1 { animation: enter-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes enter-rise { from { opacity: 0; transform: translateY(0.2em); } to { opacity: 1; transform: none; } }
+
+/* ---------- Property gallery ---------- */
+.gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.gallery-main { grid-row: 1 / span 2; height: 100%; }
+.gallery .photo { height: 100%; }
+
+/* ---------- Key facts list (property) ---------- */
+.key-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--size-0); }
+.key-fact { padding-top: var(--size-16); padding-bottom: var(--size-16); padding-right: var(--size-16); border-top: 1px solid var(--primary-light-3); }
+.key-fact dd { margin: var(--size-0); }
+
+/* ---------- Mobile contact bar (property page, phones only) ---------- */
+.mobile-contact-bar { display: none; }
+
+/* ---------- Footer ---------- */
+.footer-grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); }
+.footer-logo img { height: var(--logo-height-footer); width: auto; }
+
+/* ---------- Back to top (appears after the first screen) ---------- */
+.to-top {
+  position: fixed; right: var(--size-24); bottom: 33vh; z-index: 45;   /* two thirds down the screen, so it is easy to see and never lost at the bottom edge */
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--size-48); height: var(--size-48);
+  color: var(--primary-honey-deep); background-color: rgb(244 240 232 / 0.88);   /* a quiet inverted V in a deeper honey, on a soft backing so it also reads over the dark footer */
+  border-width: 1px; border-style: solid; border-color: var(--primary-honey); border-radius: var(--button-radius);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition), border-color var(--transition);
+}
+.to-top:hover { color: var(--primary-dark-1); background-color: var(--primary-honey); }
+.js .to-top.is-shown.is-typing { opacity: 0; visibility: hidden; }   /* out of the way while the visitor types in a form */
+.js .to-top { opacity: 0; visibility: hidden; transform: translateY(var(--size-8)); }
+.js .to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+
+/* ---------- Motion: a gentle rise on scroll ---------- */
+.js .reveal { opacity: 0; transform: translateY(var(--size-24)); transition: opacity var(--transition-reveal), transform var(--transition-reveal); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .grid-4, .cards-4, .area-grid, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(2) { border-right-width: 0; }
+  .fact:nth-child(3) { padding-left: var(--size-0); }
+  .fact:nth-child(n+3) { margin-top: var(--size-24); border-top: 1px solid var(--primary-light-3); }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-intro { grid-column: 1 / -1; }
+  .key-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-result { grid-column: 1 / -1; justify-self: start; align-items: flex-start; text-align: left; }
+}
+
+/* Laptops between 1151 and 1320 px wide (for example Windows at 125% or 150% scale): the full menu stays, a little tighter. */
+@media (min-width: 1151px) and (max-width: 1320px) {
+  .main-nav { gap: var(--size-24); }
+  .nav-links { gap: var(--size-16); }
+  .nav-link { font-size: var(--body-size-l); }
+}
+
+/* The menu folds into one button at 1150px and below, where the full menu no longer fits (measured, not guessed). */
+@media (max-width: 1150px) {
+  /* Simple menu: one button opens a plain list. The main button lives inside it. */
+  .menu-toggle { display: inline-flex; }
+  .main-nav {
+    position: absolute; top: 100%; left: var(--size-0); right: var(--size-0);
+    flex-direction: column; align-items: stretch; gap: var(--size-24);
+    padding: var(--size-24) 5% var(--size-32);
+    background-color: var(--primary-brand-2); border-top: 1px solid var(--primary-dark-3);
+    visibility: hidden; opacity: 0; transform: translateY(calc(var(--size-8) * -1));
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  }
+  .main-nav.is-open { visibility: visible; opacity: 1; transform: none; }
+  .site-header.is-compact .main-nav { background-color: var(--primary-light-1); border-top-color: var(--primary-light-3); box-shadow: 0 1px 0 var(--primary-light-3); }   /* the open menu takes the color of the small header */
+  .nav-links { flex-direction: column; align-items: flex-start; gap: var(--size-4); }
+}
+
+@media (max-width: 960px) {
+  .grid-main-aside, .grid-split, .grid-split-reverse, .grid-aside, .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-media { order: -1; }   /* photo on top */
+  .split-media { order: -1; }
+  .agent-card { position: static; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  .ask { padding-top: var(--size-64); padding-bottom: var(--size-64); }
+  .ask-row { flex-direction: column; }
+  .breadcrumb li[aria-current] { display: none; }   /* the page title follows right below: on a phone the breadcrumb only shows the way back */
+  .title-display { font-size: 12vw; }   /* a long title must never run off a phone screen */
+  .opening { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .opening-copy { padding: var(--size-48) 5% var(--size-40); }
+  .opening-media { aspect-ratio: 4 / 3; }
+  .opening-media::after { background: linear-gradient(to bottom, var(--primary-brand-2) 0%, rgb(23 58 79 / 0) 30%); }
+  .area-grid.area-list .area-tile-text { grid-column: 1 / -1; }   /* the text tile spans both columns, so a long word never sticks out */
+  .fact { padding-right: var(--size-12); }
+  .fact:nth-child(even) { padding-left: var(--size-12); }
+  .fact-title { font-size: var(--body-size-m); min-height: calc(var(--body-size-m) * 2.4); }   /* a smaller title so the facts do not wrap badly on phones */
+  :root { --logo-height: 2.5rem; --header-height: 4rem; --header-height-compact: 4rem; }   /* a slimmer header on phones */
+  /* Agents on phones: one column, photo on the left, text and contacts on the right */
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+  .team-grid > article { grid-row: auto; grid-template-rows: auto auto; grid-template-columns: 36% minmax(0, 1fr); column-gap: var(--size-16); row-gap: var(--size-12); align-content: start; align-items: start; }
+  .team-grid > article > .photo-frame { grid-row: span 2; }
+  .team-grid .tile-text { text-align: left; }
+  .team-grid .contact-block { width: 100%; margin-left: 0; margin-right: 0; }
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .hero-photo { aspect-ratio: 4 / 3; max-height: var(--hero-photo-max-phone); }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .journal-item { grid-template-columns: var(--size-32) minmax(0, 1fr); }
+  .key-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; }
+  .gallery-main { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .gallery-side { aspect-ratio: 4 / 3; }
+
+  /* Rows that invite exploring scroll sideways; the next card peeks out */
+  .cards-4, .cards-3, .area-grid {
+    grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-left: -5vw; margin-right: -5vw; padding-left: 5vw; padding-right: 5vw; scroll-padding-left: 5vw;
+    scrollbar-width: none;
+  }
+  .cards-4::-webkit-scrollbar, .cards-3::-webkit-scrollbar, .area-grid::-webkit-scrollbar { display: none; }
+  .cards-4 > *, .cards-3 > *, .area-grid > * { scroll-snap-align: start; }
+  .area-grid { grid-auto-columns: 62%; }
+  /* Archive lists (All homes) stack on phones: a list to read, not a row to explore */
+  .cards-3.cards-list, .cards-4.cards-list {
+    grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); overflow-x: visible;
+    margin-left: var(--size-0); margin-right: var(--size-0); padding-left: var(--size-0); padding-right: var(--size-0);
+    scroll-snap-type: none;
+  }
+  /* The neighborhood list page stacks like the homes list: two tiles per row on a phone */
+  .area-grid.area-list {
+    grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: visible;
+    margin-left: var(--size-0); margin-right: var(--size-0); padding-left: var(--size-0); padding-right: var(--size-0);
+    scroll-snap-type: none; gap: var(--size-16);
+  }
+  .filter-bar { grid-template-columns: minmax(0, 1fr); }
+  .area-switch { width: 100%; }
+  .area-switch .field-input { width: auto; flex: 1; }
+
+  .to-top { right: var(--size-16); bottom: 33vh; }
+  .to-top.above-bar { bottom: max(33vh, calc(var(--contact-bar-height) + var(--size-24))); }
+  .mobile-contact-bar {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--size-12);
+    position: sticky; bottom: var(--size-0); z-index: 40;
+    padding: var(--size-12) 5%;
+    background-color: var(--primary-light-1); border-top: 1px solid var(--primary-light-3);
+  }
+}
