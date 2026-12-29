@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sell your home in Athens · Larkline Estates</title>
-  <meta name="description" content="What is your home worth? Send four answers and the person who knows your neighborhood calls you within one working day. Free, with no obligation.">
+  <meta name="description" content="What is your home worth? Someone who knows your street calls you within one working day. Free, with no obligation.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sell your home in Athens · Larkline Estates">
-  <meta property="og:description" content="What is your home worth? Send four answers and the person who knows your neighborhood calls you within one working day. Free, with no obligation.">
+  <meta property="og:description" content="What is your home worth? Someone who knows your street calls you within one working day. Free, with no obligation.">
   <meta property="og:site_name" content="Larkline Estates">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
+  <meta name="robots" content="noindex">
+  <!-- Demo content -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +35,7 @@
     <ul class="nav-links list-reset">
       <li><a class="nav-link link-on-dark" href="sell.html" aria-current="page">Sell</a></li><li><a class="nav-link link-on-dark" href="properties.html">Properties</a></li><li><a class="nav-link link-on-dark" href="neighborhoods.html">Neighborhoods</a></li><li><a class="nav-link link-on-dark" href="index.html#about">About us</a></li><li><a class="nav-link link-on-dark" href="agents.html">Agents</a></li><li><a class="nav-link link-on-dark" href="journal.html">Journal</a></li>
     </ul>
-    <a class="btn-solid-on-dark" href="#valuation">What is my home worth?</a>
+    <span class="header-cta"><a class="btn-honey" href="#valuation">What is my home worth?</a></span>
   </nav>
 </header>
 
@@ -45,85 +47,88 @@
 </section>
 
 <!-- The valuation: what happens, then the short form -->
-<section id="valuation" class="bg-light-1 boxed-l pad-tb-80" aria-labelledby="valuation-title">
-  <div class="grid-split gap-40">
-    <div class="flex-column gap-24">
+<section id="valuation" class="one-column bg-light-1 boxed-l" aria-labelledby="valuation-title">
+  <div class="one-column-inner">
+    <!-- The message stands alone on the first screen; the top of the form shows at the bottom of it -->
+    <div class="message flex-column gap-24">
       <p class="sub-title subtitle-on-light">For homeowners</p>
-      <h2 id="valuation-title" class="title-2 heading-on-light"><span class="phrase">What is</span> <span class="phrase">my home worth?</span></h2>
-      <p class="body-l body-on-light measure">Tell us a little about your home. Someone who knows your street calls you within one working day. It is free, with no obligation.</p>
-      <ol class="list-reset line-bottom body-m body-on-light measure">
-        <li class="line-top pad-tb-16 flex-row gap-16"><span class="detail-on-light">1</span><span>You send four answers. It takes a minute.</span></li>
-        <li class="line-top pad-tb-16 flex-row gap-16"><span class="detail-on-light">2</span><span>We call you at the time you choose, to talk about your home.</span></li>
-        <li class="line-top pad-tb-16 flex-row gap-16"><span class="detail-on-light">3</span><span>From then on, one agent stays with you until the closing.</span></li>
-      </ol>
-      <p class="body-s detail-on-light">Prefer to talk now? Call the office: <a class="text-link link-on-light" href="tel:+302105550100">+30 210 555 0100</a></p>
+      <h2 id="valuation-title" class="title-1 heading-on-light"><span class="phrase">What is</span> <span class="phrase">my home worth?</span></h2>
+      <p class="message-promise use-heading-font title-5 body-on-light"><span class="line"><span class="phrase">Someone who knows your street</span> <span class="phrase">calls you within one working day,</span></span> <span class="line">and the same agent</span> <span class="line">stays with you until the closing.</span></p>
     </div>
-    <div class="card pad-40 flex-column gap-24">
+    <div class="card unfold-card pad-40 flex-column gap-24">
       <form id="valuation-form" class="flex-column gap-24" novalidate>
         <div class="form-grid gap-20">
-          <div class="field span-all">
-            <label class="field-label" for="f-street">Street and cross street</label>
-            <input class="field-input" id="f-street" name="street" type="text" autocomplete="street-address" required placeholder="For example: Drakou St &amp; Veikou St" aria-describedby="f-street-error">
+          <div class="field span-all" data-fold>
+            <p class="required-note body-s detail-on-light"><span class="required-mark" aria-hidden="true">*</span>Required</p>
+            <label class="field-label" for="f-street">Street and number<span class="required-mark" aria-hidden="true">*</span></label>
+            <input class="field-input" id="f-street" name="street" type="text" autocomplete="street-address" required placeholder="For example: Skoufa 12" aria-describedby="f-street-error">
             <p class="field-error" id="f-street-error" aria-live="polite"></p>
           </div>
-          <div class="field span-all">
-            <label class="field-label" for="f-neighborhood">Neighborhood</label>
+          <div class="field span-all" data-fold>
+            <label class="field-label" for="f-neighborhood">Neighborhood<span class="required-mark" aria-hidden="true">*</span></label>
             <select class="field-input" id="f-neighborhood" name="area" required aria-describedby="f-neighborhood-error">
               <option value="">Choose…</option>
               <option value="other" data-office="true">My area is not on the list</option>
-              <option value="chalandri" data-agent="Priya" data-agent-name="Priya Nair" data-agent-photo="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Chalandri</option>
-              <option value="glyfada" data-agent="Sofia" data-agent-name="Sofia Lindqvist" data-agent-photo="https://images.unsplash.com/photo-1589203832113-de9d078abc30?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Glyfada</option>
-              <option value="kifisia" data-agent="Priya" data-agent-name="Priya Nair" data-agent-photo="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Kifisia</option>
-              <option value="kolonaki" data-agent="Daniel" data-agent-name="Daniel Reyes" data-agent-photo="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Kolonaki</option>
-              <option value="koukaki" data-agent="Marcus" data-agent-name="Marcus Bell" data-agent-photo="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Koukaki</option>
-              <option value="mets" data-agent="Marcus" data-agent-name="Marcus Bell" data-agent-photo="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Mets</option>
-              <option value="pangrati" data-agent="Marcus" data-agent-name="Marcus Bell" data-agent-photo="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Pangrati</option>
-              <option value="plaka" data-agent="Daniel" data-agent-name="Daniel Reyes" data-agent-photo="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Plaka</option>
-              <option value="psychiko" data-agent="Priya" data-agent-name="Priya Nair" data-agent-photo="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Psychiko</option>
-              <option value="syntagma" data-agent="Daniel" data-agent-name="Daniel Reyes" data-agent-photo="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Syntagma</option>
-              <option value="vouliagmeni" data-agent="Sofia" data-agent-name="Sofia Lindqvist" data-agent-photo="https://images.unsplash.com/photo-1589203832113-de9d078abc30?w=160&h=200&fit=crop&crop=faces&q=70&fm=webp">Vouliagmeni</option>
+              <option value="chalandri" data-agent="Priya" data-agent-name="Priya Nair" data-agent-photo="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Chalandri</option>
+              <option value="glyfada" data-agent="Sofia" data-agent-name="Sofia Lindqvist" data-agent-photo="https://images.unsplash.com/photo-1589203832113-de9d078abc30?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Glyfada</option>
+              <option value="kifisia" data-agent="Priya" data-agent-name="Priya Nair" data-agent-photo="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Kifisia</option>
+              <option value="kolonaki" data-agent="Daniel" data-agent-name="Daniel Reyes" data-agent-photo="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Kolonaki</option>
+              <option value="koukaki" data-agent="Marcus" data-agent-name="Marcus Bell" data-agent-photo="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Koukaki</option>
+              <option value="mets" data-agent="Marcus" data-agent-name="Marcus Bell" data-agent-photo="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Mets</option>
+              <option value="pangrati" data-agent="Marcus" data-agent-name="Marcus Bell" data-agent-photo="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Pangrati</option>
+              <option value="plaka" data-agent="Daniel" data-agent-name="Daniel Reyes" data-agent-photo="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Plaka</option>
+              <option value="psychiko" data-agent="Priya" data-agent-name="Priya Nair" data-agent-photo="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Psychiko</option>
+              <option value="syntagma" data-agent="Daniel" data-agent-name="Daniel Reyes" data-agent-photo="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Syntagma</option>
+              <option value="vouliagmeni" data-agent="Sofia" data-agent-name="Sofia Lindqvist" data-agent-photo="https://images.unsplash.com/photo-1589203832113-de9d078abc30?w=480&h=600&fit=crop&crop=faces&q=70&fm=webp">Vouliagmeni</option>
             </select>
             <p class="field-error" id="f-neighborhood-error" aria-live="polite"></p>
           </div>
-          <!-- Who will call: appears as soon as a neighborhood is chosen -->
+          <!-- Who is in charge of the neighborhood: appears as soon as it is chosen. The face and the promise of time come after sending. -->
           <div class="agent-match span-all" id="agent-match" aria-live="polite" hidden>
-            <img class="agent-match-photo" alt="" width="80" height="100" data-office-photo="assets/photos/office-photo-800.webp">
-            <div class="flex-column gap-4">
-              <p class="use-heading-font title-5 heading-on-light" data-match-title></p>
-              <p class="body-s detail-on-light" data-match-text>Usually within one working day.</p>
-            </div>
+            <p class="use-heading-font title-5 heading-on-light" data-match-title></p>
           </div>
-          <div class="field">
-            <label class="field-label" for="f-name">Your name</label>
+          <div class="field" data-fold>
+            <label class="field-label" for="f-name">Your name<span class="required-mark" aria-hidden="true">*</span></label>
             <input class="field-input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
             <p class="field-error" id="f-name-error" aria-live="polite"></p>
           </div>
-          <div class="field">
-            <label class="field-label" for="f-phone">Phone number</label>
+          <div class="field" data-fold>
+            <label class="field-label" for="f-phone">Phone number<span class="required-mark" aria-hidden="true">*</span></label>
             <input class="field-input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+30 69…" aria-describedby="f-phone-error">
             <p class="field-error" id="f-phone-error" aria-live="polite"></p>
           </div>
+          <fieldset class="chip-group span-all" data-fold><legend class="field-label">Best time to call</legend><div class="chip-row"><label class="chip"><input id="f-call-1" type="radio" name="call_time" value="Any time" checked><span data-text="Any time">Any time</span></label><label class="chip"><input id="f-call-2" type="radio" name="call_time" value="Morning"><span data-text="Morning">Morning</span></label><label class="chip"><input id="f-call-3" type="radio" name="call_time" value="Afternoon"><span data-text="Afternoon">Afternoon</span></label><label class="chip"><input id="f-call-4" type="radio" name="call_time" value="Evening"><span data-text="Evening">Evening</span></label></div></fieldset>
         </div>
-        <!-- Optional: one tap each. The heading names the person once a neighborhood is chosen. -->
-        <div class="optional-part flex-column gap-20">
-          <div class="flex-row flex-wrap flex-align-center gap-12"><span class="optional-tag optional-tag-big">Optional</span><p class="use-heading-font title-6 heading-on-light" data-prepare>Helps us prepare</p></div>
-          <p class="body-s detail-on-light">You can skip all of this and just press send.</p>
-          <fieldset class="chip-group"><legend class="field-label">Type of home <span class="optional-tag">Optional</span></legend><div class="chip-row"><label class="chip"><input type="radio" name="type" value="Apartment"><span>Apartment</span></label><label class="chip"><input type="radio" name="type" value="Maisonette"><span>Maisonette</span></label><label class="chip"><input type="radio" name="type" value="Neoclassical house"><span>Neoclassical house</span></label><label class="chip"><input type="radio" name="type" value="Penthouse"><span>Penthouse</span></label><label class="chip"><input type="radio" name="type" value="Villa"><span>Villa</span></label><label class="chip"><input type="radio" name="type" value="Other"><span>Other</span></label></div></fieldset>
-          <fieldset class="chip-group"><legend class="field-label">Bedrooms <span class="optional-tag">Optional</span></legend><div class="chip-row"><label class="chip"><input type="radio" name="bedrooms" value="Studio"><span>Studio</span></label><label class="chip"><input type="radio" name="bedrooms" value="1"><span>1</span></label><label class="chip"><input type="radio" name="bedrooms" value="2"><span>2</span></label><label class="chip"><input type="radio" name="bedrooms" value="3"><span>3</span></label><label class="chip"><input type="radio" name="bedrooms" value="4"><span>4</span></label><label class="chip"><input type="radio" name="bedrooms" value="5 or more"><span>5 or more</span></label></div></fieldset>
-          <fieldset class="chip-group"><legend class="field-label">When are you thinking of selling? <span class="optional-tag">Optional</span></legend><div class="chip-row"><label class="chip"><input type="radio" name="timing" value="Only thinking about it"><span>Only thinking about it</span></label><label class="chip"><input type="radio" name="timing" value="Within a year"><span>Within a year</span></label><label class="chip"><input type="radio" name="timing" value="Within 6 months"><span>Within 6 months</span></label><label class="chip"><input type="radio" name="timing" value="As soon as possible"><span>As soon as possible</span></label></div></fieldset>
-          <fieldset class="chip-group"><legend class="field-label">Best time to call <span class="optional-tag">Optional</span></legend><div class="chip-row"><label class="chip"><input type="radio" name="call_time" value="Any time" checked><span>Any time</span></label><label class="chip"><input type="radio" name="call_time" value="Morning"><span>Morning</span></label><label class="chip"><input type="radio" name="call_time" value="Afternoon"><span>Afternoon</span></label><label class="chip"><input type="radio" name="call_time" value="Evening"><span>Evening</span></label></div></fieldset>
+        <div class="send-row" data-fold>
+          <!-- Two ways to go on, and a clear "or" between them: add some details first, or send it now. -->
+          <div class="or-grid">
+            <button class="btn-outline" type="button" data-more-open aria-expanded="false" aria-controls="more-part"><span>Add some details</span> <span class="is-optional">(optional)</span></button>
+            <span class="or-word"><span>or</span></span>
+            <button class="btn-solid" type="submit" data-send>Send it now</button>
+        <!-- The details unfold here, under their button: the row above never moves. Every question can stay empty. -->
+        <div class="more-part flex-column gap-24" id="more-part" role="group" aria-label="Details about your home, all optional" hidden>
+          <div class="optional-part">
+          <div class="more-grid"><fieldset class="chip-group"><legend class="field-label"><span class="more-count">1 of 3</span> Type of property</legend><div class="chip-row"><label class="chip"><input id="f-more-1" type="radio" name="type" value="Apartment"><span data-text="Apartment">Apartment</span></label><label class="chip"><input id="f-more-2" type="radio" name="type" value="Maisonette"><span data-text="Maisonette">Maisonette</span></label><label class="chip"><input id="f-more-4" type="radio" name="type" value="Penthouse"><span data-text="Penthouse">Penthouse</span></label><label class="chip"><input id="f-more-5" type="radio" name="type" value="Villa"><span data-text="Villa">Villa</span></label><label class="chip"><input id="f-more-6" type="radio" name="type" value="Other"><span data-text="Other">Other</span></label></div></fieldset>
+          <fieldset class="chip-group"><legend class="field-label"><span class="more-count">2 of 3</span> Bedrooms</legend><div class="chip-row"><label class="chip"><input id="f-more-7" type="radio" name="bedrooms" value="Studio"><span data-text="Studio">Studio</span></label><label class="chip"><input id="f-more-8" type="radio" name="bedrooms" value="1"><span data-text="1">1</span></label><label class="chip"><input id="f-more-9" type="radio" name="bedrooms" value="2"><span data-text="2">2</span></label><label class="chip"><input id="f-more-10" type="radio" name="bedrooms" value="3"><span data-text="3">3</span></label><label class="chip"><input id="f-more-11" type="radio" name="bedrooms" value="4 or more"><span data-text="4 or more">4 or more</span></label></div></fieldset>
+          <fieldset class="chip-group"><legend class="field-label"><span class="more-count">3 of 3</span> When would you sell?</legend><div class="chip-row"><label class="chip"><input id="f-more-13" type="radio" name="timing" value="Just considering"><span data-text="Just considering">Just considering</span></label><label class="chip"><input id="f-more-14" type="radio" name="timing" value="Within a year"><span data-text="Within a year">Within a year</span></label><label class="chip"><input id="f-more-15" type="radio" name="timing" value="Within 6 months"><span data-text="Within 6 months">Within 6 months</span></label><label class="chip"><input id="f-more-16" type="radio" name="timing" value="As soon as possible"><span data-text="As soon as possible">As soon as possible</span></label></div></fieldset></div>
+          </div>
+          <p class="or-grid-end"><button class="btn-solid" type="submit" data-send-label>Send it now</button></p>
         </div>
-        <p class="body-s detail-on-light">By sending this, you agree that we may call you about your home. <a class="text-link link-on-light" href="privacy-policy.html">Privacy policy</a></p>
-        <div class="flex-row flex-wrap flex-align-center gap-20">
-          <button class="btn-solid" type="submit" data-send>Send my request</button>
-          <p class="body-s detail-on-light">Free, with no obligation.</p>
+          </div>
         </div>
+        <p class="other-choice body-m body-on-light" data-fold><span class="phrase">Prefer to talk now?</span> <span class="phrase"><a class="text-link link-on-light" href="tel:+302105550100"><span data-call-text="Call the office: " aria-live="polite">Call the office</span></a></span></p>
+        <p class="small-print body-s detail-on-light" data-fold><span class="line">By sending this, you agree that we may call you <span class="phrase">about your home. <a href="privacy-policy.html">Privacy policy</a></span></span> <span class="line">Free, with no obligation.</span></p>
       </form>
-      <div id="valuation-success" class="form-success flex-column gap-16" tabindex="-1" hidden>
+      <div id="valuation-success" class="form-success thanks" tabindex="-1" hidden>
+        <!-- The agent's photo. Until it has loaded, or if it is missing, the agent's initials stand in its place: never another picture. -->
+        <div class="thanks-photo"><span class="use-heading-font" aria-hidden="true" data-success-initials></span><img alt="" width="480" height="600" data-office-photo="assets/photos/office-photo-800.webp" hidden></div>
+        <div class="thanks-words flex-column gap-16">
         <p class="sub-title subtitle-on-light">Request received</p>
         <p class="use-heading-font title-3 heading-on-light" data-success-title>Thank you.</p>
-        <p class="body-l body-on-light" data-success-text></p>
-        <p class="body-m body-on-light">Want to add something? Call the office on <a class="text-link link-on-light" href="tel:+302105550100">+30 210 555 0100</a>.</p>
+        <p class="thanks-promise use-heading-font title-5 body-on-light" data-success-text></p>
+        <p class="thanks-name"><span class="body-m heading-on-light" data-success-name></span><span class="body-s detail-on-light" data-success-role></span></p>
+        <p class="body-m body-on-light"><span class="phrase">Want to add something?</span> <span class="phrase"><a class="text-link link-on-light" href="tel:+302105550100"><span data-call-text="Call the office: " aria-live="polite">Call the office</span></a></span></p>
+        </div>
       </div>
     </div>
   </div>
@@ -133,34 +138,33 @@
 
 <footer class="bg-brand-2 boxed-l pad-tb-80 flex-column gap-40 body-on-dark">
   <div class="footer-grid gap-40">
-    <div class="footer-intro flex-column gap-20">
+    <div class="footer-intro flex-column">
       <a class="footer-logo site-logo" href="index.html" aria-label="Larkline Estates, home"><img src="assets/logo/logo-on-dark.svg" alt="Larkline" width="250" height="48" loading="lazy"></a>
-      <p class="body-m body-on-dark measure">A small Athens agency for people who buy and sell homes.</p>
-      <div class="flex-row flex-wrap gap-12">
-        <a class="btn-outline-on-dark" href="tel:+302105550100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M8.5 3.5 5 4.5C4.5 12.5 11.5 19.5 19.5 19l1-3.5-4-2-2 2c-2-1-4-3-5-5l2-2z"/></svg>Call the office</a>
-      </div>
+      <p class="body-m body-on-dark measure">A small Athens agency<br>for people who buy and sell homes.</p>
     </div>
-    <div class="flex-column gap-12">
-      <h2 class="use-body-font sub-title subtitle-on-dark">Office</h2>
-      <p class="icon-item-top body-m"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Skoufa Street<br>Kolonaki, Athens</span></p>
+    <div class="footer-office flex-column gap-12">
+      <h2 class="use-body-font sub-title-m subtitle-on-dark">Office</h2>
+      <p class="footer-lines body-m"><span class="icon-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Skoufa Street</span></span><span>Kolonaki,&nbsp; Athens</span></p>
     </div>
-    <div class="flex-column gap-12">
-      <h2 class="use-body-font sub-title subtitle-on-dark">Contact</h2>
+    <div class="footer-contact flex-column gap-12">
+      <h2 class="use-body-font sub-title-m subtitle-on-dark">Contact</h2>
       <ul class="list-reset contact-list flex-column gap-4 body-m">
         <li><a class="icon-item link-on-dark" href="tel:+302105550100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M8.5 3.5 5 4.5C4.5 12.5 11.5 19.5 19.5 19l1-3.5-4-2-2 2c-2-1-4-3-5-5l2-2z"/></svg><span class="visually-hidden">Phone </span>+30 210 555 0100</a></li>
         <li><a class="icon-item link-on-dark" href="mailto:hello@larkline.example"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg><span class="visually-hidden">Email </span>hello@larkline.example</a></li>
       </ul>
     </div>
-    <div class="flex-column gap-12">
-      <h2 class="use-body-font sub-title subtitle-on-dark">Explore</h2>
-      <ul class="list-reset contact-list flex-column gap-4 body-m">
+    <div class="footer-explore flex-column gap-12">
+      <h2 class="use-body-font sub-title-m subtitle-on-dark footer-explore-title">Explore</h2>
+      <ul class="list-reset contact-list footer-links body-m">
         <li><a class="link-on-dark" href="sell.html">Sell</a></li><li><a class="link-on-dark" href="properties.html">Properties</a></li><li><a class="link-on-dark" href="neighborhoods.html">Neighborhoods</a></li><li><a class="link-on-dark" href="index.html#about">About us</a></li><li><a class="link-on-dark" href="agents.html">Agents</a></li><li><a class="link-on-dark" href="journal.html">Journal</a></li>
       </ul>
     </div>
   </div>
-  <div class="line-top-dark pad-tb-24 flex-row flex-wrap flex-justify-between gap-12 body-s detail-on-dark">
-    <p>© 2026 Larkline Estates. Sales only, no rentals. <a class="link-on-dark" href="privacy-policy.html">Privacy policy</a></p>
-    <p>Prototype v2 of the WordPress theme. Photos of properties, streets and agents are temporary placeholders from Unsplash. Each page is a template: in WordPress every property, neighborhood, agent and article gets its own page from it; here they all open one example.</p>
+  <div class="flex-column gap-12">
+    <p class="body-s detail-on-dark text-center">© 2026 Larkline Estates. Sales only, no rentals. <a class="link-on-dark" href="privacy-policy.html">Privacy policy</a></p>
+      <div class="line-top-dark pad-tb-24 flex-column flex-align-center text-center gap-12 body-s detail-on-dark">
+      <p>Prototype v2 of the WordPress theme. Photos of properties, streets and agents are temporary placeholders from Unsplash. Each page is a template: in WordPress every property, neighborhood, agent and article gets its own page from it; here they all open one example.</p>
+    </div>
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top">

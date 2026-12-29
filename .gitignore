@@ -6,6 +6,7 @@
 
 # Not part of the final prototype
 prototype-v2/proposals/
+prototype-v2/pilot/
 prototype-v2/**/*.jpg
 prototype-v2/**/*.png
 prototype-v2/*.md

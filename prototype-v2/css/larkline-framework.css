@@ -90,7 +90,10 @@
   --header-height-compact: 4.5rem; /* same as above on purpose: only the colors change after scrolling (see js/main.js) */
   --logo-height: 3rem;
   --logo-height-footer: 3rem;
-  --field-height: 3.25rem;
+  --card-pad-x: var(--size-4);   /* property cards: the text under the photo is held in this much from both photo edges (18 Dec 2026) */
+  --field-height: 2.75rem;   /* was 3.25rem (row 8, 25 Dec 2026) */
+  --control-pad-x: var(--size-12);   /* NEW (row 8): one inner side padding for buttons, fields and field labels, so their text starts on one line */
+  --badge-on-photo-opacity: 70%;   /* NEW (row 10): how much of a light status label stays on a photo; the photo shows through the rest */
   --measure: 36rem;               /* comfortable line length for text */
   --measure-wide: 46rem;
   --hero-photo-max: 42rem;
@@ -139,6 +142,7 @@ img { display: block; max-width: 100%; height: auto; }
 .body-m { font-size: var(--body-size-m); font-weight: var(--body-weight); line-height: 160%; }
 .body-s { font-size: var(--body-size-s); font-weight: var(--body-weight); line-height: 160%; }
 .sub-title { font-size: var(--title-subtitle); font-weight: var(--subtitle-weight); line-height: 140%; text-transform: uppercase; letter-spacing: 0.12em; }
+.sub-title-m { font-size: var(--body-size-l); font-weight: var(--subtitle-weight); line-height: 140%; text-transform: uppercase; letter-spacing: 0.12em; }   /* sub-title two steps up the scale (18 px), for the footer titles (17 Dec 2026) */
 .text-link { font-weight: var(--strong-weight); text-decoration: underline; }
 .use-heading-font { font-family: var(--heading-font); }
 .use-italic { font-style: italic; }
@@ -174,11 +178,14 @@ img { display: block; max-width: 100%; height: auto; }
 /* Buttons (complete components) */
 .btn-solid, .btn-outline, .btn-honey, .btn-solid-on-dark, .btn-outline-on-dark {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--size-8);
-  padding: var(--size-12) var(--size-20);   /* slimmer than the default: calmer next to the text */
+  padding: var(--size-8) var(--control-pad-x);   /* medium button (row 8; was size-12 size-20) */
   font-family: var(--body-font); font-size: var(--body-size-m); font-weight: var(--strong-weight); line-height: 1;
   text-decoration: none; cursor: pointer;
   border-width: 1px; border-style: solid; border-radius: var(--button-radius);
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+@media (max-width: 760px) {
+  .btn-solid, .btn-outline, .btn-honey, .btn-solid-on-dark, .btn-outline-on-dark { padding-top: var(--size-12); padding-bottom: var(--size-12); }   /* phones: a little taller to tap (row 8) */
 }
 .btn-solid { color: var(--primary-light-1); background-color: var(--primary-brand-1); border-color: var(--primary-brand-1); }
 .btn-solid:hover { background-color: var(--primary-brand-2); border-color: var(--primary-brand-2); }
@@ -343,16 +350,12 @@ html { scroll-padding-top: var(--header-height-compact); }   /* a jump to a sect
 .site-header.is-compact .nav-link { color: var(--primary-dark-1); }
 .site-header.is-compact .menu-toggle { color: var(--primary-dark-1); }
 .site-header.is-compact .menu-icon span { background-color: var(--primary-dark-1); }
-.site-header .btn-solid-on-dark { color: var(--primary-light-1); background-color: rgb(244 240 232 / 0.1); border-color: rgb(244 240 232 / 0.4); }   /* on the dark header: a soft outline, not a white block (same size as when it turns solid) */
-.site-header .btn-solid-on-dark:hover { color: var(--primary-dark-1); background-color: var(--primary-light-1); border-color: var(--primary-light-1); }
-.site-header .btn-solid-on-dark { transition: background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition-header), visibility var(--transition-header); }
-/* Wide screens: the button is there when the page opens and fades away once you scroll, because the page has its own "What is my home worth?" buttons.
-   It keeps its place, so the menu does not move. Back at the top it returns. (On narrow screens it lives inside the folded menu and stays.) */
-@media (min-width: 1151px) {
-  .site-header.is-compact .main-nav > .btn-solid-on-dark { opacity: 0; visibility: hidden; pointer-events: none; }
+/* Header button (log row 7, cascaded 25 Dec 2026): honey on the dark header, blue (btn-solid) on the light header after scrolling (js/main.js swaps the class).
+   It fades only when the top of a selling block reaches it; the fade sits on the wrapper, so the button keeps its own transition. */
+.header-cta { display: grid; transition: opacity var(--transition-header), visibility var(--transition-header); }
+@media (min-width: 1151px) {   /* on phones and tablets the button lives in the folded menu and stays */
+  .header-cta.is-away { opacity: 0; visibility: hidden; pointer-events: none; }
 }
-.site-header.is-compact .btn-solid-on-dark { color: var(--primary-light-1); background-color: var(--primary-brand-1); border-color: var(--primary-brand-1); }
-.site-header.is-compact .btn-solid-on-dark:hover { background-color: var(--primary-brand-2); border-color: var(--primary-brand-2); }
 /* Logo: the light logo on the dark bar, the dark logo on the light bar. They cross-fade. */
 .site-logo { display: block; position: relative; line-height: 0; }
 .site-logo img { height: var(--logo-height); width: auto; transition: opacity var(--transition-header); }
@@ -457,6 +460,42 @@ img.img-missing { visibility: hidden; }
 .ask-note { font-size: var(--body-size-s); color: var(--primary-light-3); }
 .ask .agent-buttons { align-items: center; }
 .ask .agent-buttons .flex-row { justify-content: center; }
+/* ---------- Selling block "Thinking of selling?" (log rows 6, 17a, 17b, 17c; agreed 25 Dec 2026) ----------
+   Scoped to .ask-sell: the visit and buyer blocks share .ask and .ask-heading and keep the rules above. */
+:root {
+  --signature-stroke: 3.4;   /* stroke of the signature under "selling" */
+  --ask-q-gap: 0.125em;      /* gap before the "?": half a word space */
+  --duration-draw: 1.2s; --duration-draw-slow: 2s;
+}
+.ask-sell .ask-heading { font-style: normal; white-space: nowrap; font-size: min(clamp(2.25rem, 0.4rem + 9.4vw, 6rem), 10.5vw); }   /* upright; always one line, on narrow phones the size follows the screen width */
+.ask-sell .ask-q { color: inherit; margin-left: var(--ask-q-gap); }   /* the "?" in the heading colour, half a space to the right */
+.ask-sell .ask-mark svg { left: -3%; width: 107%; bottom: -0.2em; height: 0.508em; }   /* gentle wave under the letters, through the open loop of the g, ending before the "?"; the slope is drawn in the path (log row 24) */
+.ask-sell .ask-mark path { vector-effect: none; stroke-width: var(--signature-stroke); }
+.draw-line { animation-duration: var(--duration-draw); }
+.draw-line.on-view { animation-duration: var(--duration-draw-slow); }   /* the line under the selling block draws slowly while the visitor scrolls */
+.js .draw-line.on-view:not(.is-drawn) { animation-play-state: paused; }
+.field-input-on-dark {
+  width: 100%; min-height: var(--field-height);
+  padding: var(--size-8) var(--control-pad-x);
+  font-family: var(--body-font); font-size: var(--body-size-m); color: var(--primary-dark-1);
+  background-color: var(--primary-light-1);
+  border-width: 1px; border-style: solid; border-color: var(--primary-light-1); border-radius: var(--radius-s);
+  transition: border-color var(--transition);
+}
+.field-input-on-dark:focus-visible { outline: 2px solid var(--primary-honey); outline-offset: 2px; }
+.ask-form { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: ". promise" "where field" ". send"; align-items: center; width: 100%; max-width: var(--measure-wide); }
+.ask-promise { grid-area: promise; padding-left: var(--control-pad-x); }
+.ask-where { grid-area: where; }
+.ask-field { grid-area: field; }
+.ask-send { grid-area: send; }
+.ask-break { display: none; }
+@media (max-width: 760px) {
+  .ask-form { grid-template-columns: minmax(0, 1fr); grid-template-areas: "promise" "where" "field" "send"; }
+  .ask-promise, .ask-where { text-align: center; padding-left: 0; }   /* phones: centred */
+  .ask-break { display: inline; }   /* phones: "Find out" on its own line */
+  .ask-field { text-align: center; }   /* phones: "Property address" and what is typed are centred */
+  .ask-send > * { flex-basis: 100%; }
+}
 
 /* ---------- Facts row (thin lines, like a plan drawing) ---------- */
 .fact-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--primary-light-3); }
@@ -466,6 +505,15 @@ img.img-missing { visibility: hidden; }
 /* Every fact title takes two lines of space and is centered (both ways); the texts below are centered too and all start on the same line. */
 .fact-title { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 100%; min-height: calc(var(--title-size-5) * 2.1); }   /* a tighter line space: the two-line titles read as one unit */
 .fact-text { text-align: center; }
+
+/* ---------- Photo cards: the alignment rule (alvaro, 18 Dec 2026; see website-plan.md "Property cards of 18 Dec 2026") ----------
+   A photo card is a photo on top and a text part below it, with no frame or background of its own.
+   1. The photo's left and right edges ARE the card's edges.
+   2. Everything below the photo is held in from those edges by one variable, --card-pad-x, the same on the left and on the right.
+      Left line: the first letter of every text row. Right line: the end of a right-aligned item (the price).
+   3. Anything placed on the photo (the status badge) starts on the same left line: top and left = --card-pad-x.
+   4. One variable for all of it: change --card-pad-x and the badge, the text and the price move together. Never a local value.
+   Applied to: property cards. Neighborhood tiles and agent cards will get their own arrangement (to be piloted). */
 
 /* ---------- Property card (the same everywhere) ---------- */
 .property-card { position: relative; }
@@ -481,8 +529,12 @@ img.img-missing { visibility: hidden; }
 .property-card:has(.card-title-link:focus-visible), .area-tile:has(.area-tile-link:focus-visible) { outline: 2px solid var(--primary-brand-1); outline-offset: 4px; }
 .card-meta-link { position: relative; z-index: 1; }   /* neighborhood link stays its own link */
 .card-photo { position: relative; }
-.status-on-photo { position: absolute; top: var(--size-12); left: var(--size-12); }
+.status-on-photo { position: absolute; top: var(--card-pad-x); left: var(--card-pad-x); }   /* the badge shares the left line of the card text */
+.badge-2.status-on-photo { background-color: color-mix(in srgb, var(--primary-light-1) var(--badge-on-photo-opacity), transparent); }   /* For sale, see-through on the photo (row 10) */
+.badge-4.status-on-photo { background-color: color-mix(in srgb, var(--primary-light-2) var(--badge-on-photo-opacity), transparent); }   /* Under contract, see-through (row 10); Sold (badge-3) stays solid */
+.property-card > :not(.card-photo) { padding-left: var(--card-pad-x); padding-right: var(--card-pad-x); }   /* the photo edges are the card edge: title and price, neighborhood line and facts row keep the same padding left and right */
 .spec-list { display: flex; flex-wrap: wrap; column-gap: var(--size-20); row-gap: var(--size-4); }
+.property-card .spec-list { justify-content: center; }   /* the facts row (bedrooms, bathrooms, area) centred in the card (row 18) */
 /* Icons: thin line, charcoal (they take the color of the text around them) */
 .icon { flex: none; width: var(--icon-size); height: var(--icon-size); }
 .icon-item { display: inline-flex; align-items: center; gap: var(--size-8); }
@@ -519,6 +571,8 @@ img.img-missing { visibility: hidden; }
   color: var(--primary-dark-1);
 }
 
+.badge-2.status-on-photo, .badge-3.status-on-photo, .badge-4.status-on-photo { font-size: var(--body-size-m); }   /* labels on photos: text one step up, padding unchanged (row 10); after the badge classes so it wins */
+
 /* ---------- Neighborhood tiles (explore by neighborhood) ---------- */
 .area-tile { position: relative; }
 .area-tile-link { text-decoration: none; }
@@ -527,6 +581,7 @@ img.img-missing { visibility: hidden; }
 .name-link { text-decoration: none; }
 .name-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .area-tile-text { min-height: 100%; }
+.area-tile-ask { justify-content: center; align-items: center; text-align: center; }   /* text tile: sentence and link together, centred (log rows 27, 28) */
 
 /* ---------- Agents ---------- */
 .agent-portrait { aspect-ratio: 4 / 5; }
@@ -549,7 +604,8 @@ img.img-missing { visibility: hidden; }
 /* ---------- Journal list ---------- */
 /* Homes archive: the filter bar (two selects from the data) and the live result line */
 .filter-bar { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 16rem) auto minmax(0, 1fr); align-items: end; }
-.filter-result { grid-column: -2 / -1; align-items: flex-end; text-align: right; justify-self: end; }
+.filter-result { grid-column: -2 / -1; align-items: flex-end; text-align: right; justify-self: end; justify-content: flex-start; min-height: calc(var(--body-size-m) * 1.6 + var(--size-4) + var(--body-size-s) * 1.6); }   /* keeps room for its two lines (result, then "Clear filters"), so the result never jumps (row 12) */
+.filter-bar .field-label { font-size: var(--body-size-m); }   /* the Status and Neighborhood labels one step up the scale (row 9) */
 button.text-link { padding: var(--size-0); background-color: transparent; border-width: 0; font-family: var(--body-font); cursor: pointer; }
 .cards-list > .property-card.is-filtered-out { display: none; }
 /* Neighborhood page: the small switch to another neighborhood, under the intro */
@@ -560,14 +616,22 @@ button.text-link { padding: var(--size-0); background-color: transparent; border
 /* ---------- Forms ---------- */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .field { display: flex; flex-direction: column; gap: var(--size-8); }
-.field-label { font-size: var(--body-size-s); font-weight: var(--strong-weight); color: var(--primary-dark-1); }
+.field-label { padding-left: var(--control-pad-x); font-size: var(--body-size-s); font-weight: var(--strong-weight); color: var(--primary-dark-1); }   /* the label starts where the text inside its box starts (row 8) */
 .field-input {
   width: 100%; min-height: var(--field-height);
-  padding: var(--size-12) var(--size-16);
+  padding: var(--size-8) var(--control-pad-x);   /* row 8; was size-12 size-16 */
   font-family: var(--body-font); font-size: var(--body-size-m); color: var(--primary-dark-1);
   background-color: var(--primary-light-1);
   border-width: 1px; border-style: solid; border-color: var(--primary-dark-3); border-radius: var(--radius-s);
   transition: border-color var(--transition);
+}
+select.field-input {   /* our own arrow, so the browser adds no extra space before the text (row 8) */
+  -webkit-appearance: none; appearance: none;
+  padding-right: calc(var(--control-pad-x) * 2 + var(--size-8));
+  background-image: linear-gradient(45deg, transparent 50%, var(--primary-dark-1) 50%), linear-gradient(135deg, var(--primary-dark-1) 50%, transparent 50%);
+  background-size: var(--size-4) var(--size-4), var(--size-4) var(--size-4);
+  background-position: calc(100% - var(--control-pad-x) - var(--size-4)) 50%, calc(100% - var(--control-pad-x)) 50%;
+  background-repeat: no-repeat;
 }
 .field-input:hover { border-color: var(--primary-dark-1); }
 .field-input:focus-visible { outline: 2px solid var(--primary-brand-1); outline-offset: 1px; border-color: var(--primary-brand-1); }
@@ -645,9 +709,47 @@ button.text-link { padding: var(--size-0); background-color: transparent; border
 /* ---------- Mobile contact bar (property page, phones only) ---------- */
 .mobile-contact-bar { display: none; }
 
-/* ---------- Footer ---------- */
-.footer-grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); }
+/* ---------- Footer (17 Dec 2026, see website-plan.md "Footer of 17 Dec 2026") ---------- */
+:root {
+  --logo-lift: calc(var(--logo-height-footer) * 0.2308);   /* lowers the footer logo so the word LARKLINE is centred on the titles OFFICE, CONTACT, EXPLORE (measured) */
+  --logo-text-gap: calc(var(--size-12) + 0.25rem);         /* logo to description: the same visible gap as title to text in the other parts (measured) */
+  --tap-min: 2.75rem;                                      /* 44 px, the smallest comfortable touch height, for footer links on phones */
+}
+/* Small laptops and tablets landscape (761 to 1150 px): logo on top, Office, Contact and Explore in one row under it */
+.footer-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "intro intro intro" "office contact explore"; align-items: start; --icon-size: var(--size-20); }   /* footer icons 20 px */
+.footer-intro { grid-area: intro; gap: var(--logo-text-gap); }
+.footer-office { grid-area: office; }
+.footer-contact { grid-area: contact; }   /* takes the free width, so a longer email has room */
+.footer-explore { grid-area: explore; }
 .footer-logo img { height: var(--logo-height-footer); width: auto; }
+.footer-lines { display: grid; row-gap: var(--size-8); }   /* the address lines get the same rhythm as the Contact and Explore rows */
+.footer-explore-title { text-align: center; }
+.footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--size-24); row-gap: var(--size-8); }
+.footer-links > li:nth-child(odd) { justify-self: end; text-align: right; }   /* "tree": the left column aligned right, the right column aligned left */
+@media (min-width: 761px) {   /* Office and Contact centred; each line, icon included, centred under its title */
+  .footer-office, .footer-contact { align-items: center; text-align: center; }
+  .footer-office .sub-title-m, .footer-contact .sub-title-m, .footer-explore-title { padding-left: 0.12em; }   /* balances the letter spacing after the last letter, so a centred title is truly centred */
+  .footer-contact .contact-list { align-items: center; }
+  .footer-lines { justify-items: center; }
+  .footer-lines > .icon-item, .footer-contact li:first-child .icon-item { position: relative; left: calc(var(--icon-size) * -0.1); }   /* optical correction: the pin and phone drawings leave empty space on their left (measured) */
+}
+@media (min-width: 1151px) {   /* laptops and computers: one band, the free width shared equally between the four parts (from the menu breakpoint, alvaro 18 Dec 2026) */
+  .footer-grid { grid-template-columns: repeat(4, auto); grid-template-areas: "intro office contact explore"; justify-content: space-between; align-items: baseline; }
+  .footer-intro, .footer-explore { align-self: baseline; }
+  .footer-intro { position: relative; top: var(--logo-lift); }
+}
+@media (max-width: 1024px) {   /* tablets: Explore under Office and Contact, so a long email never runs into it */
+  .footer-grid { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "intro intro" "office contact" "explore explore"; }
+  .footer-explore { justify-self: start; }
+}
+@media (max-width: 760px) {   /* phones: Office and Contact side by side, description centred, no icons, no Explore (the menu has the same links) */
+  .footer-explore { display: none; }
+  .footer-office .icon, .footer-contact .icon { display: none; }   /* decorative (aria-hidden), nothing is lost for screen readers */
+  .footer-grid .contact-list a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+  footer.pad-tb-80 { padding-top: var(--size-40); }   /* logo closer to the line above (alvaro, 25 Dec 2026, log row 16) */
+  .footer-intro p { text-align: center; margin-inline: auto; }   /* the two description lines centred in the footer, also where the measure width is narrower than the footer (650 to 760 px); the logo stays left (row 16) */
+  .footer-grid { grid-template-columns: auto auto; grid-template-areas: "intro intro" "office contact"; justify-content: space-between; column-gap: var(--size-16); }   /* Office and Contact side by side (row 16; was one column) */
+}
 
 /* ---------- Back to top (appears after the first screen) ---------- */
 .to-top {
@@ -678,8 +780,6 @@ button.text-link { padding: var(--size-0); background-color: transparent; border
   .fact:nth-child(2) { border-right-width: 0; }
   .fact:nth-child(3) { padding-left: var(--size-0); }
   .fact:nth-child(n+3) { margin-top: var(--size-24); border-top: 1px solid var(--primary-light-3); }
-  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer-intro { grid-column: 1 / -1; }
   .key-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filter-result { grid-column: 1 / -1; justify-self: start; align-items: flex-start; text-align: left; }
@@ -743,7 +843,6 @@ button.text-link { padding: var(--size-0); background-color: transparent; border
   .form-grid { grid-template-columns: minmax(0, 1fr); }
   .journal-item { grid-template-columns: var(--size-32) minmax(0, 1fr); }
   .key-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; }
   .gallery-main { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 4 / 3; }
   .gallery-side { aspect-ratio: 4 / 3; }
@@ -783,3 +882,152 @@ button.text-link { padding: var(--size-0); background-color: transparent; border
     background-color: var(--primary-light-1); border-top: 1px solid var(--primary-light-3);
   }
 }
+
+#more-part[hidden] { display: none; }
+/* 4b. SELL PAGE FORM (one column, only on sell.html)
+   One column. First the message alone, then the form unfolds under it, part after part, as the visitor scrolls. */
+.one-column { padding-bottom: var(--size-80); }
+.one-column-inner { width: 100%; max-width: var(--measure-wide); margin-inline: auto; }
+.one-column .message { --peek: 4.5rem; min-height: calc(100vh - var(--header-height-compact) - var(--peek)); min-height: calc(100svh - var(--header-height-compact) - var(--peek)); justify-content: center; align-items: center; text-align: center; padding-block: var(--size-40); }
+/* sentences break by meaning: one thought per line; a phrase folds as a whole when the line is too narrow */
+.one-column .line { display: block; }
+.one-column .phrase { display: inline-block; }
+.required-mark { margin-left: 0.2em; color: var(--error); }
+.unfold-card .field { position: relative; }
+.required-note { position: absolute; top: 1px; right: 0; }
+.required-note .required-mark { margin: 0 0.2em 0 0; }
+@media (min-width: 761px) and (max-height: 760px) { .one-column .message { justify-content: flex-start; padding-top: var(--size-64); } }
+/* the frame of the form grows with the parts; the room for the whole form is always kept, so nothing on the page moves */
+/* No frame around the form, the page itself is enough */
+.unfold-card { position: relative; width: 100%; max-width: 41rem; margin-inline: auto; padding: 0; background-color: transparent; border-width: 0; }
+.is-folding [data-fold]:not(.is-open) { opacity: 0; transform: perspective(60rem) rotateX(-80deg); transform-origin: 50% 0; }
+.is-folding [data-fold].is-open { transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.3, 1.2), opacity 0.2s ease-out; }
+/* The details button and its panel are one shape, like the tab of a folder: same soft honey, one thin honey line around both.
+   The button keeps its size, place and words. Soft honey is a clear reaction, but quieter than the solid blue of Send. */
+.one-column { --tab-back: color-mix(in srgb, var(--primary-honey) 42%, var(--primary-light-1)); --tab-line: var(--primary-honey); --tab-gap: var(--size-12); }
+[data-more-open] { position: relative; }
+[data-more-open][aria-expanded="true"], [data-more-open][aria-expanded="true"]:hover { isolation: isolate; z-index: 1; color: var(--primary-brand-2); background-color: transparent; border-width: 0; }
+[data-more-open][aria-expanded="true"]::before { content: ""; position: absolute; z-index: -1; inset: 0 0 calc(-2px - var(--tab-gap)); background-color: var(--tab-back); border: 1px solid var(--tab-line); border-bottom-width: 0; border-radius: var(--button-radius) var(--button-radius) 0 0; }   /* one piece from the top of the button into the panel, so there is no seam */
+.optional-part { background-color: var(--tab-back); border: 1px solid var(--tab-line); }
+/* The extra first, then the "or", then Send. Small letters, so it is a word and not a sign; thin lines part the two ways.
+   Open, the choice is made: the "or" and the first Send fade away, their places stay empty, and one Send waits at the end. */
+.send-row { margin-top: var(--size-24); }
+.or-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--tab-gap) var(--or-gap); --or-gap: var(--size-16); }
+.or-grid button { min-height: 3rem; justify-content: center; text-align: center; }
+.or-word { width: 6rem; height: 6rem; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; row-gap: 0.625rem; margin-block: -1.5rem; }
+.or-word::before, .or-word::after { content: ""; width: 1px; height: 100%; background-color: var(--or-line); }
+.or-grid { --or-line: color-mix(in srgb, var(--primary-brand-1) 45%, var(--primary-light-1)); }
+.or-word > span { font-family: var(--heading-font); font-style: italic; font-size: 4.5rem; line-height: 0.5; transform: translateY(0.05em); color: var(--primary-dark-1); }
+.or-word, [data-send] { transition: opacity var(--transition), visibility var(--transition), background-color var(--transition), border-color var(--transition); }
+.or-grid:has([aria-expanded="true"]) > :is(.or-word, [data-send]) { opacity: 0; visibility: hidden; }
+.or-grid .btn-outline { gap: 0.35em; font-weight: 600; }
+.or-grid .btn-outline[aria-expanded="false"] { border-color: color-mix(in srgb, var(--primary-brand-1) 45%, var(--primary-light-1)); }
+.or-grid .btn-outline[aria-expanded="false"]:hover { color: var(--primary-brand-2); background-color: var(--tab-back); border-color: var(--tab-line); }   /* a hint of what opens, never a copy of Send */
+.is-optional { font-weight: 400; font-size: var(--body-size-s); }
+.more-part { grid-column: 1 / -1; }
+.more-part .optional-part { border-top-left-radius: 0; }
+.or-grid-end { display: flex; justify-content: flex-end; }
+.or-grid-end button { width: calc(50% - 3rem - var(--or-gap)); }
+.other-choice { margin-top: var(--size-4); }
+.small-print a { color: inherit; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.small-print a:hover { color: var(--primary-brand-2); }
+.unfold-card .field-error { padding-left: var(--control-pad-x); }
+/* answers: lower than Send, a border that can be seen, the title on the same left line. Chosen: white, dark and bold, with a strong outline */
+#valuation-form .chip-group legend { padding-left: 0; }
+#valuation-form .chip span { display: inline-grid; place-items: center; min-height: 2.25rem; padding-block: var(--size-4); border-color: color-mix(in srgb, var(--primary-dark-3) 75%, var(--primary-light-1)); }
+#valuation-form .chip span::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+#valuation-form .chip input:checked + span { color: var(--primary-dark-1); font-weight: 600; background-color: #fff; border-color: var(--primary-brand-1); box-shadow: inset 0 0 0 1px var(--primary-brand-1); }
+/* the three extra questions: three equal columns; on phones one under the other, with "1 of 3" */
+.more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--size-24); }
+.more-grid .chip-row { flex-direction: column; align-items: flex-start; }
+.more-grid .chip span { white-space: nowrap; }
+.more-count { display: none; }
+@media (max-width: 760px) {
+  .more-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--size-20); }
+  .more-grid .chip-row { flex-direction: row; }
+  .more-grid .chip-group legend { display: block; }
+  .more-count { display: block; font-weight: 400; }
+}
+
+@media (max-width: 560px) {
+  /* phones: one under the other. Open, the questions follow their button and the row ends in one Send; the OR has done its work and leaves. */
+  .send-row { margin-top: var(--size-8); }
+  .or-grid { grid-template-columns: minmax(0, 1fr); }
+  .or-word { width: auto; height: 4rem; margin-block: 0; grid-template: auto / 1fr auto 1fr; align-items: center; column-gap: var(--size-16); }
+  .or-word::before, .or-word::after { width: 100%; height: 1px; }
+  .more-part { order: 1; }
+  .or-word, [data-send] { order: 2; }
+  .or-grid:has([aria-expanded="true"]) > :is(.or-word, [data-send]) { display: none; }
+  .or-grid-end button { width: 100%; }
+  #valuation-form .chip span { min-height: 2.5rem; }
+  .form-grid .chip-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid .chip span { width: 100%; }
+  /* the details on a phone: the count beside its title, and rows that fill the whole width, so no answer stands alone */
+  .more-part .optional-part { padding-inline: var(--size-16); border-top-right-radius: 0; }
+  .more-grid .more-count { float: right; color: var(--primary-dark-3); }
+  .more-grid .chip-group legend { width: 100%; }
+  .more-grid .chip { flex: 1 1 auto; }
+  #valuation-form .more-grid .chip span { width: 100%; min-width: 2.5rem; padding-inline: var(--size-12); }
+}
+@media (max-width: 389px) {   /* small phones: a little less air inside, so the rows still fit */
+  .more-part .optional-part { padding-inline: var(--size-12); }
+  .more-grid .chip-row { gap: var(--size-8) 6px; }
+  #valuation-form .more-grid .chip span { padding-inline: var(--size-8); }
+}
+.js .to-top.is-shown.is-over-form { opacity: 0; visibility: hidden; }
+/* The thank-you: a face, a name and a promise in the first person */
+.thanks { scroll-margin-top: var(--size-24); }
+.thanks:not([hidden]) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start; gap: var(--size-32); }
+.thanks-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-s); background-color: var(--primary-brand-2); }
+.thanks-photo:has(img:not([hidden])) { background-color: var(--primary-light-2); }
+.thanks-photo span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4.5rem; color: var(--primary-honey); }
+.thanks-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thanks-photo img[hidden] { display: none; }
+.thanks-number { font-weight: 500; white-space: nowrap; color: var(--primary-dark-1); }
+.thanks-name { display: flex; flex-direction: column; }
+.thanks-name > :first-child { font-weight: 600; }
+@media (max-width: 560px) { .thanks:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: var(--size-24); } .thanks-photo { width: 10rem; } }
+/* what the browser fills in by itself keeps the color of the page */
+.unfold-card .field-input:-webkit-autofill { -webkit-text-fill-color: var(--primary-dark-1); caret-color: var(--primary-dark-1); box-shadow: inset 0 0 0 100vmax var(--primary-light-1); }
+.unfold-card .field-input:autofill { -webkit-text-fill-color: var(--primary-dark-1); caret-color: var(--primary-dark-1); box-shadow: inset 0 0 0 100vmax var(--primary-light-1); }
+/* one clean drawn arrow instead of two halves */
+.unfold-card select.field-input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 4 6 8.5 10.5 4' fill='none' stroke='%23121E26' stroke-width='1.5'/%3E%3C/svg%3E"); background-size: 0.75rem 0.75rem; background-position: calc(100% - var(--control-pad-x)) 50%; }
+
+/* ---------- Section titles on phones (log rows 22, 22b; agreed 28 Dec 2026) ----------
+   A section title is an eyebrow (.sub-title) followed by an h2 of title-2 or title-3. On phones all of them take the title-2 size,
+   their intros take body-l, and eyebrow, title, intro and button are centred. Page heads (h1) and the Sell form title (title-1) are not touched. */
+@media (max-width: 760px) {
+  .sub-title + h2.title-3 { font-size: var(--title-size-2); line-height: 115%; }
+  :is(div:has(> .sub-title + h2:is(.title-2, .title-3)) + p, .sub-title + h2:is(.title-2, .title-3) + p).body-m { font-size: var(--body-size-l); }
+  .sub-title:has(+ h2:is(.title-2, .title-3)), .sub-title + h2:is(.title-2, .title-3),
+  :is(div:has(> .sub-title + h2:is(.title-2, .title-3)) + p, .sub-title + h2:is(.title-2, .title-3) + p) { text-align: center; margin-inline: auto; }
+  .flex-row:has(> div > .sub-title + h2) { justify-content: center; }
+  .sub-title + h2:is(.title-2, .title-3) ~ .btn-outline { align-self: center; }
+}
+/* In section intros the .phrase marks (line breaks by meaning) act on phones only; on a laptop the text runs as usual. */
+@media (min-width: 761px) { p.measure .phrase { display: inline; } }
+
+/* ---------- About block (log rows 23, 23b, 23c, 26, 30; agreed 28 Dec 2026) ----------
+   "About Larkline" above the photo; title, quote with signature, paragraph. */
+.about-eyebrow { margin-bottom: var(--size-24); }
+.about-text p .phrase { display: inline-block; }
+.text-line, .signature-line { display: block; }   /* one line each: the agents text; name, then position */
+.about-signature { text-align: end; }
+.about-quote { width: fit-content; }   /* the signature ends under the end of the quote */
+@media (min-width: 761px) { .about-quote p .phrase { display: block; } }
+@media (min-width: 961px) {   /* photo and text side by side: the title starts at the photo's top, the paragraph ends at its bottom */
+  .about-split { align-items: stretch; }
+  .about-text { justify-content: space-between; }
+  .about-text > h2 { text-box: trim-start cap alphabetic; }
+  .about-text > p { text-box: trim-end cap alphabetic; }
+}
+@media (max-width: 760px) {
+  .about-split { gap: var(--size-24); }
+  .about-eyebrow, .about-text > h2, .about-quote .quote-text, .about-text > p { text-align: center; margin-inline: auto; }
+  .about-text > h2 { font-size: var(--title-size-2); line-height: 115%; }
+  .about-text > p.body-m { font-size: var(--body-size-l); }
+  .about-quote { width: 100%; }
+}
+
+/* ---------- Section head with its sentence under the title, on the left (log row 25; laptop and tablet) ---------- */
+@media (min-width: 761px) { .head-stacked { flex-direction: column; align-items: flex-start; } }
